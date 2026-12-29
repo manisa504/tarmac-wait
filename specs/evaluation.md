@@ -34,6 +34,9 @@ If the model fails, the project publishes the queue rule and says so.
 3. The same measures by mark, by airport and for the 10% of dates with the most long waits.
 4. The number of attempts that ended with a return to the gate.
 
+## Added after the test
+The plan asks for the share of flights that took off before the 8 of 10 mark. The first report counted cases for which the model gave no such time. `off_by_most_mark` leaves them out, and `no_most_mark` shows how many there are. The trained methods and all earlier numbers stayed the same.
+
 ## Choices made on January to June 2025
 All numbers compare the main measure with the queue rule on the choice period.
 

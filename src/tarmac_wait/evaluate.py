@@ -2,6 +2,8 @@
 
 python -m tarmac_wait.evaluate test       July 2025 to September 2026
 python -m tarmac_wait.evaluate october    the final month, with the model that the test already used
+
+The trained methods are saved. A second call can add measures, and it stops when an earlier number would change.
 """
 import json
 import pickle
@@ -42,7 +44,14 @@ def summary(q, chance, p):
     return {"brier": float(brier_rows(q, chance).mean()), "middle_miss_minutes": float(np.median(miss)), "mean_miss_minutes": float(miss.mean()),
             "under_half_mark": float((took_off(q, 1e9) & (q.left.to_numpy() <= np.nan_to_num(half, nan=1e9))).mean()),
             "under_most_mark": float((took_off(q, 1e9) & (q.left.to_numpy() <= np.nan_to_num(most, nan=1e9))).mean()),
-            "no_most_mark": float(np.isnan(most).mean())}
+            "no_half_mark": float(np.isnan(half).mean()), "no_most_mark": float(np.isnan(most).mean()),
+            "off_by_half_mark": by(q, half), "off_by_most_mark": by(q, most)}
+
+
+def by(q, mark):
+    """The share that took off by the time the method gave, among the cases for which it gave a time."""
+    known = ~np.isnan(mark)
+    return float((took_off(q, 1e9) & (q.left.to_numpy() <= np.nan_to_num(mark)))[known].mean()) if known.any() else None
 
 
 def score(q, methods):
@@ -82,9 +91,8 @@ def main(name):
     folder, first, last = PERIOD[name]
     out, saved = Path("reports/results.json"), Path("data/work/methods.pkl")
     results = json.loads(out.read_text()) if out.is_file() else {}
-    if name in results:
-        raise SystemExit(f"{name} was already opened. The plan allows one look.")
-    if name == "test":
+    old = results.get(name)
+    if name == "test" and old is None:
         past = pd.read_parquet("data/work/cases.parquet", filters=[("date", "<", TEST_START)])
         methods = {"airport_record": AirportRecord().fit(past, HORIZONS), "queue_rule": QueueRule().fit(past, HORIZONS), "model": Model().fit(past, HORIZONS)}
         saved.write_bytes(pickle.dumps(methods))
@@ -92,7 +100,12 @@ def main(name):
         del past
     methods = pickle.loads(saved.read_bytes())
     q = pd.read_parquet(f"{folder}/cases.parquet", filters=[("date", ">=", first), ("date", "<=", last)])
-    results[name] = report(q, methods) | {"code": subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()}
+    results[name] = report(q, methods) | {"code": old["code"] if old else subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()}
+    if old:  # a period is scored once. A second call may only add measures, with the same trained methods.
+        for n in old["methods"]:
+            for k, v in old["methods"][n].items():
+                if results[name]["methods"][n][k] != v:
+                    raise SystemExit(f"{n} {k} changed after the test. Nothing was written.")
     out.write_text(json.dumps(results, indent=1) + "\n")
     r = results[name]
     print(json.dumps({k: r[k] for k in ("cases", "methods", "change_against_queue_rule", "change_interval", "passed")}, indent=1))
