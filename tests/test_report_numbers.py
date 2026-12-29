@@ -1,5 +1,6 @@
 """The README and the story page must show the numbers of the reports."""
 import json
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
@@ -38,3 +39,11 @@ def test_the_two_flights():
         for f in rows:
             for x in (clock(f[4]), clock(f[5])):
                 assert x in README and x in PAGE, (number, x)
+
+
+def test_film_captions():
+    spoken = " ".join(x for x in (ROOT / "site/media/captions.vtt").read_text().split("\n") if x and "-->" not in x)
+    two = T["groups"]["mark 120"]
+    ready, started = (datetime.fromisoformat(L["replays"]["restart"][k].replace("Z", "+00:00")) for k in ("line_rebuilt", "new_instance_started"))
+    for x in ("94 flights", "130 minutes", "175 minutes", f"{two['model']['middle_miss_minutes']:.1f} minutes", f"missed by {two['queue_rule']['middle_miss_minutes']:.1f}", f"{int((ready - started).total_seconds())} seconds"):
+        assert x in spoken, x

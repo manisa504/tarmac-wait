@@ -1,0 +1,2 @@
+@font-face { font-family: "Schibsted Grotesk Variable"; src: url(/site/fonts/schibsted.woff2) format("woff2"); font-weight: 400 900; }
+body { margin: 0; background: #000; } canvas { display: block; }

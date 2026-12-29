@@ -9,6 +9,8 @@ A flight left the gate 45 minutes ago and has not taken off. How much longer wil
 
 This is a research demo by Manisha Shah. It shows no live flights. No airline, airport or agency endorses it.
 
+**[Watch the film, 76 seconds](site/media/film.mp4)**
+
 **Contents:** [The problem](#the-problem) · [Without this project](#what-if-this-project-did-not-exist) · [The application](#the-application) · [How it works](#how-one-flight-gets-its-estimate) · [Results](#results) · [Architecture](#architecture) · [Failure and recovery](#failure-and-recovery) · [Decisions](#design-decisions-and-what-each-one-cost) · [Delivery](#delivery) · [What did not work](#what-did-not-work) · [Limits](#known-limits) · [Run it](#run-it)
 
 ## The problem
@@ -178,10 +180,10 @@ The web page is then at http://127.0.0.1:8785. The tests that need the data take
 | The same facts from a stream of events | `src/tarmac_wait/replay.py` |
 | The three methods | `src/tarmac_wait/model.py`, `evaluate.py` |
 | The service on Google Cloud | `src/tarmac_wait/live.py`, `live/` |
-| Story page and moving pictures | `site/`, `video/` |
+| Story page, film and moving pictures | `site/`, `video/` |
 
 ## Credits
-Flight data: US Bureau of Transportation Statistics, Reporting Carrier On-Time Performance. Weather: Iowa Environmental Mesonet.
+Flight data: US Bureau of Transportation Statistics, Reporting Carrier On-Time Performance. Weather: Iowa Environmental Mesonet. The film uses a stock voice from ElevenLabs. Its three short clips were made with Higgsfield and show no real airport or airline.
 
 ## License
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

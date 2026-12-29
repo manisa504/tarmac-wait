@@ -1,0 +1,10 @@
+[
+ {"id": "snow", "text": "On March 6, 2026, it snowed in Denver. Just after noon, {{peak}} flights had left the gate and were not in the air yet."},
+ {"id": "line", "text": "Each dot is one of those flights. A dot moves right while its flight waits."},
+ {"id": "question", "text": "The airline has to tell the crew and the passengers how much longer it will take."},
+ {"id": "how", "text": "This project estimates the wait from public records. It uses the flights ahead, the recent takeoffs and the weather, as they were known at that minute."},
+ {"id": "two", "text": "Two United flights left one minute apart. One took off after {{off}} minutes. The other went back to the gate after {{back}} minutes. The first estimates were too short for both."},
+ {"id": "score", "text": "Among flights that took off after a two hour wait, half of the estimates missed by {{model}} minutes or less. A simple queue rule missed by {{queue}}. For short waits, the simple rule is about as good."},
+ {"id": "live", "text": "The same day ran through Google Cloud three times. In one run, the service was replaced halfway. The new one was ready in {{ready}} seconds, and every estimate matched."},
+ {"id": "end", "text": "Tarmac Wait is a research demo, built by Manisha Shah."}
+]

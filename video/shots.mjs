@@ -15,8 +15,8 @@ const shot = async (name, hash, width, height, { minute, scroll = 0, truth = fal
   await page.evaluate((y) => { document.activeElement.blur(); scrollTo(0, y); }, scroll); await page.waitForTimeout(300);
   await page.screenshot({ path: `${out}/${name}.png` }); await page.close();
 };
-await shot("app", "/day/DEN-2026-03-06", 1200, 800, { minute: 541, scroll: 330 });
-await shot("phone", "/day/DEN-2026-03-06", 390, 800, { minute: 541, scroll: 940, truth: true });
+await shot("app", "/day/DEN-2026-03-06", 1200, 800, { minute: 541, scroll: 372 });
+await shot("phone", "/day/DEN-2026-03-06", 390, 800, { minute: 541, scroll: 1024, truth: true });
 await shot("record", "/record", 1200, 800);
 await browser.close(); server.kill();
 execFileSync("python3", ["-c", `

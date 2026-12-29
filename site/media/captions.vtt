@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00.500 --> 00:03.797
+On March 6, 2026, it snowed in Denver.
+
+00:04.401 --> 00:06.932
+Just after noon, 94 flights had left
+
+00:06.967 --> 00:09.045
+the gate and were not in the air yet.
+
+00:10.445 --> 00:12.326
+Each dot is one of those flights.
+
+00:12.767 --> 00:15.368
+A dot moves right while its flight waits.
+
+00:16.768 --> 00:18.579
+The airline has to tell the crew and the
+
+00:18.614 --> 00:20.948
+passengers how much longer it will take.
+
+00:22.348 --> 00:25.262
+This project estimates the wait from public records.
+
+00:25.703 --> 00:28.757
+It uses the flights ahead, the recent takeoffs and
+
+00:28.803 --> 00:31.357
+the weather, as they were known at that minute.
+
+00:32.757 --> 00:35.067
+Two United flights left one minute apart.
+
+00:35.578 --> 00:37.773
+One took off after 130 minutes.
+
+00:38.156 --> 00:41.383
+The other went back to the gate after 175 minutes.
+
+00:41.824 --> 00:44.367
+The first estimates were too short for both.
+
+00:45.767 --> 00:48.449
+Among flights that took off after a two hour wait,
+
+00:48.693 --> 00:52.234
+half of the estimates missed by 13.8 minutes or less.
+
+00:52.837 --> 00:55.577
+A simple queue rule missed by 19.2.
+
+00:55.961 --> 00:58.909
+For short waits, the simple rule is about as good.
+
+01:00.309 --> 01:03.095
+The same day ran through Google Cloud three times.
+
+01:03.479 --> 01:06.184
+In one run, the service was replaced halfway.
+
+01:06.625 --> 01:08.819
+The new one was ready in 11 seconds,
+
+01:08.947 --> 01:10.572
+and every estimate matched.
+
+01:11.972 --> 01:15.409
+Tarmac Wait is a research demo, built by Manisha Shah.

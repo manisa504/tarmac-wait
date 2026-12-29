@@ -29,6 +29,8 @@ for (const [name, width, height] of [["computer", 1280, 850], ["phone", 390, 844
     await page.getByRole("tab", { name: "Failure" }).click();
     await expect(page.locator("#p-failure")).toBeVisible(); await expect(page.locator("#p-system")).toBeHidden();
     await page.locator("#p-failure button").click(); await expect(page.locator("dialog")).toBeVisible(); await page.keyboard.press("Escape");
+    const length = await page.locator("#movie").evaluate((v) => new Promise((ok, no) => { v.onloadedmetadata = () => ok(v.duration); v.onerror = no; v.preload = "metadata"; v.load(); }));
+    expect(Math.round(length)).toBe(76);
     const result = await new AxeBuilder({ page }).analyze(); expect(result.violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]); expect(errors).toEqual([]);
   });
 }
