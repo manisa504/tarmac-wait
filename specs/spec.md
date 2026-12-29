@@ -13,7 +13,7 @@ The person in an airline's operations center who follows departures. The estimat
 4. The facts about the line at that minute.
 
 ## Data
-The Reporting Carrier On-Time Performance files of the US Bureau of Transportation Statistics. The project uses the 30 airports with the most departures in the training period.
+The Reporting Carrier On-Time Performance files of the US Bureau of Transportation Statistics. Airport weather reports come from the Iowa Environmental Mesonet, and the project uses a report only when it is at least 10 minutes old. The project uses the 30 airports with the most departures in the training period.
 
 One taxi attempt starts when a flight leaves the gate. It ends with a takeoff, a return to the gate or a cancellation. The source gives the first gate departure and the minutes away from the gate for flights that returned, so these attempts stay in the line and in the test.
 

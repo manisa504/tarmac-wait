@@ -33,3 +33,15 @@ If the model fails, the project publishes the queue rule and says so.
 2. The share of flights that took off before the 8 of 10 mark. It should be close to 80%.
 3. The same measures by mark, by airport and for the 10% of dates with the most long waits.
 4. The number of attempts that ended with a return to the gate.
+
+## Choices made on January to June 2025
+All numbers compare the main measure with the queue rule on the choice period.
+
+| Version | Change |
+|---|---|
+| Facts about the line, 300 small trees | 6.7% lower |
+| Facts about the line, 600 larger trees | 7.1% lower |
+| Added the flight's own progress, 300 small trees | 6.8% lower |
+| Added the airport weather too, 300 small trees | 7.2% lower |
+
+The final model uses all facts and 600 larger trees. This combination was not measured on the choice period.
