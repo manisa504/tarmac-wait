@@ -1,0 +1,4 @@
+*
+!constraints.txt
+!src/tarmac_wait/*.py
+!live/model.pkl

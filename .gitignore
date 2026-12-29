@@ -10,3 +10,4 @@ __pycache__/
 node_modules/
 test-results/
 video/out/
+/live/model.pkl
