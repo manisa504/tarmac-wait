@@ -11,9 +11,25 @@ This is a research demo by Manisha Shah. It shows no live flights. No airline, a
 
 **[Replay a day](https://tarmac-wait.vercel.app)** · **[Read the story page](https://manisa504.github.io/tarmac-wait/)** · **[Watch the film, 76 seconds](https://manisa504.github.io/tarmac-wait/#film)**
 
-**Contents:** [The problem](#the-problem) · [Without this project](#what-if-this-project-did-not-exist) · [The application](#the-application) · [How it works](#how-one-flight-gets-its-estimate) · [Results](#results) · [Architecture](#architecture) · [Failure and recovery](#failure-and-recovery) · [Decisions](#design-decisions-and-what-each-one-cost) · [Delivery](#delivery) · [What did not work](#what-did-not-work) · [Limits](#known-limits) · [Run it](#run-it)
+**Contents:** [Business problem](#the-business-problem) · [Engineering solution](#the-engineering-solution) · [The application](#the-application) · [Results](#results) · [Architecture](#architecture) · [Failure and recovery](#failure-and-recovery) · [Decisions](#design-decisions-and-what-each-one-cost) · [Delivery](#delivery) · [What did not work](#what-did-not-work) · [Limits](#known-limits) · [Run it](#run-it)
 
-## The problem
+## The business problem
+**An airline does not know when a waiting flight will take off, and it has to make decisions before it finds out.** The person who follows departures in the airline's operations center needs an estimate for each waiting flight, and needs to know how far to trust it.
+
+These decisions depend on the remaining wait:
+
+| Decision | Why the remaining wait matters |
+|---|---|
+| What to tell the passengers | US rules require the airline to inform passengers once a tarmac delay exceeds 30 minutes. |
+| Whether to protect connections | Staff can rebook passengers or hold a later flight only while there is still time. |
+| Whether the crew can finish the trip | A crew may work a limited number of hours, and the wait uses some of them. |
+| Whether to bring the flight back | On a domestic flight, passengers must have the chance to get off before the delay exceeds three hours. Safety, security and air traffic control are exceptions. |
+
+The time limits come from [14 CFR 259.4](https://www.law.cornell.edu/cfr/text/14/259.4), and the limit for international flights is four hours. For a departing flight, the rule counts from the moment the main door closes. This project counts from the moment the flight leaves the gate, so its clock is not the legal clock.
+
+**How often it happens.** From July 2025 to September 2026, flights at the 30 airports waited more than 30 minutes 697,908 times. That is about 1 in 8 departures from the gate. In 8,790 cases the wait passed two hours, and 45% of those flights went back to the gate.
+
+### One morning in Denver
 On March 6, 2026, it snowed in Denver. United 2154 to Burbank left the gate at 11:30 am. United 1013 to Los Angeles left at 11:31. At 12:01 pm, 94 flights were between the gate and the runway.
 
 United 2154 took off at 1:40 pm. United 1013 was back at the gate at 2:26 pm, after 175 minutes. It left again at 4:27 pm and took off at 5:56 pm.
@@ -23,18 +39,43 @@ United 2154 took off at 1:40 pm. United 1013 was back at the gate at 2:26 pm, af
   <img src="docs/readme/two.webp" width="100%" alt="A chart from 11 am to 3 pm. United 2154 takes off at 1:40 pm and United 1013 is back at the gate at 2:26 pm. Both wait longer than their first estimate.">
 </picture>
 
-Someone in the airline's operations center has to tell the crew, the passengers and the connecting flights what to expect. The yellow bars show the model's first estimates for these two flights. Half of such flights should take off by the start of the bar and 8 of 10 by its end. Both flights waited longer than that. The pair was chosen because the flights left one minute apart for the same region.
+The yellow bars show the model's first estimates for these two flights. Half of such flights should take off by the start of the bar and 8 of 10 by its end. Both flights waited longer than that. The pair was chosen because the flights left one minute apart for the same region.
 
-## What if this project did not exist?
-No airline uses this demo, so nothing in real operations would change. The useful question is what a person could use in its place. The test compared two simpler ways on the same 697,908 waits.
+### What the estimate adds
+An operations center could use simpler ways. The test compared two of them with the model on the same 697,908 waits.
 
-| Without this project | What it does | Middle miss after two hours of waiting |
+| Way to estimate | What it does | Middle miss after two hours of waiting |
 |---|---|---|
 | Use the airport's past record | It gives the same answer in snow and in sunshine. | not reported |
 | Count the flights ahead and divide by recent takeoffs | It follows the line, but it does not use the weather or the flight's own progress. | 19.2 minutes |
 | **This project** | It uses 39 facts about the line, the flight and the weather. | 13.8 minutes |
 
-For waits under an hour, counting the flights ahead is about as good in minutes.
+The model helps most in the long waits, where the decisions above are hardest. For waits under an hour, counting the flights ahead is about as good in minutes. The minutes cover the flights that took off.
+
+No airline uses this demo. The project has not measured money saved or connections kept, and it gives no advice to turn back.
+
+## The engineering solution
+A program on one computer learns from past flights and saves a trained model. A cloud service uses this model. The service receives events one by one, keeps the departure line up to date and stores an estimate for each waiting flight.
+
+![Public files become a trained model in the upper row. In the lower row, messages pass through Pub/Sub to a Cloud Run service that stores them in Firestore.](site/diagrams/system.webp)
+
+| Engineering problem | What was built | How it was checked |
+|---|---|---|
+| The public files hold single flights and no departure line. | [attempts.py](src/tarmac_wait/attempts.py) finds each wait, and [line.py](src/tarmac_wait/line.py) works out who was waiting at each minute. | Tests cover normal flights, returns to the gate and cancelled flights. |
+| A model trained on past data can see the future by mistake. | [replay.py](src/tarmac_wait/replay.py) computes the same 39 facts from events in time order. | Tests require equal facts from both programs. Another test changes later events and requires that no earlier fact moves. |
+| One number hides how uncertain a wait is. | [model.py](src/tarmac_wait/model.py) gives the chance of takeoff within nine time spans and turns the chances into two times. | The model was tested on 15 later months against two simpler methods. |
+| Messages can arrive twice or too early. | [live.py](src/tarmac_wait/live.py) keeps the number of the message it expects next. It skips repeats, and it refuses an early message so that Pub/Sub sends it again. | The service recognized all 242 repeats in the cloud test. |
+| The service can be replaced while flights are waiting. | The service stores each message in Firestore before it changes the line. A new instance reads the messages back. | A new instance rebuilt the line from 2,601 messages in 11 seconds. |
+
+**Tools:** Python, pandas and scikit-learn for the data and the model. Pub/Sub, Cloud Run and Firestore for the service. Plain JavaScript for the web page, and GitHub Actions for the tests.
+
+### How one flight gets its estimate
+1. **Find each wait.** Airlines report the minutes when a flight leaves the gate and when it takes off. They also report returns to the gate, and these flights stay in the data.
+2. **Rebuild the line.** Code works out which flights were waiting at each minute.
+3. **Describe the situation.** At 30 minutes, and then every 15 minutes up to 165, it collects 39 facts. They cover the flights ahead, recent takeoffs and landings, the flight's own progress, the schedule and the last weather report.
+4. **Estimate.** A tree model gives the chance of takeoff within nine time spans, from 5 minutes to 2 hours.
+5. **Give two times.** Half of such flights should take off by the first time, and 8 of 10 by the second.
+6. **Check for hindsight.** A second program replays the day event by event and never sees a later event. A test requires the same facts from both programs.
 
 ## The application
 A visitor picks an airport and a day and moves the clock. The page shows every flight in the line. For each flight that has waited 30 minutes, it shows two takeoff times and the chance of takeoff in the next half hour. A button shows what really happened.
@@ -49,14 +90,6 @@ A visitor picks an airport and a day and moves the clock. The page shows every f
 | <img src="site/media/phone.webp" width="260" alt="Waiting flights in Denver on a phone, with estimates and what happened."> | <img src="site/media/record.webp" width="640" alt="The page with the test results and the comparison of the three methods."> |
 
 A fixed rule chose the 60 saved days. Each airport has the day with the most long waits and a day from the middle of the same ranking.
-
-## How one flight gets its estimate
-1. **Find each wait.** Airlines report the minutes when a flight leaves the gate and when it takes off. They also report returns to the gate, and these flights stay in the data.
-2. **Rebuild the line.** Code works out which flights were waiting at each minute.
-3. **Describe the situation.** At 30 minutes, and then every 15 minutes up to 165, it collects 39 facts. They cover the flights ahead, recent takeoffs and landings, the flight's own progress, the schedule and the last weather report.
-4. **Estimate.** A tree model gives the chance of takeoff within nine time spans, from 5 minutes to 2 hours.
-5. **Give two times.** Half of such flights should take off by the first time, and 8 of 10 by the second.
-6. **Check for hindsight.** A second program replays the day event by event and never sees a later event. A test requires the same facts from both programs.
 
 ## Results
 <picture>
@@ -82,10 +115,7 @@ The model learned from July 2021 to June 2025. The test covers July 2025 to Sept
 The error score is the Brier score for takeoff within 15, 30 and 60 minutes. [reports/results.json](reports/results.json) holds every number, and a test compares this page with it.
 
 ## Architecture
-The diagrams show the system as it ran on Google Cloud on 2026-12-29 (UTC). All cloud parts were deleted after the test. The web page holds only saved days. The source is [architecture/tarmac-wait.drawio](architecture/tarmac-wait.drawio).
-
-### System
-![The sender, the messages, the service and the database on Google Cloud.](site/diagrams/system.webp)
+The [system diagram](#the-engineering-solution) is near the top of this page. All diagrams show the system as it ran on Google Cloud on 2026-12-29 (UTC). All cloud parts were deleted after the test. The web page holds only saved days. The source is [architecture/tarmac-wait.drawio](architecture/tarmac-wait.drawio).
 
 ### Who decides what
 ![Code keeps the line, the model gives chances, and a person decides what to tell the passengers.](site/diagrams/decisions.webp)
@@ -153,7 +183,9 @@ The Denver day went through Google Cloud three times at 60 times real speed, wit
 3. The model does not see runway changes, deicing or air traffic control programs, and it does not know why a flight waits.
 4. The public files arrive weeks later. A live version would need the same events as they happen, and a real feed can be late or incomplete.
 5. The cloud test covered one airport and a planned replacement of the service. A sudden crash was not tested.
-6. The clock change in spring and autumn is not handled, so facts near those two nights can be an hour off.
+6. After two hours of waiting, the model can give no 8 of 10 time for 80% of the flights, because the chance of takeoff within the next two hours stays below 80%. The web page then shows "Over 2 hours".
+7. The test leaves out 1,662 departures from the gate with no known end, out of about 5.7 million. Of these, 1,224 belong to flights that returned to the gate more than once, so the test has too few of the hardest cases.
+8. The clock change in spring and autumn is not handled, so facts near those two nights can be an hour off.
 
 ## Run it
 You need Python 3.11. The 64 monthly files are about 1.8 GB. Save them in `data/raw` as `202107.zip` and so on from https://transtats.bts.gov/PREZIP/.
@@ -170,7 +202,7 @@ python3 -m venv .venv
 python3 -m http.server 8785 --directory web
 ```
 
-The weather step uses long pauses, because the source limits the number of requests. It takes about 35 minutes. The evaluation takes about 26 minutes on a laptop with 8 GB of memory.
+The weather step uses long pauses, because the source limits the number of requests. It takes about 35 minutes. The evaluation takes about 26 minutes on a laptop with 8 GB of memory. It trains the model when no trained model is saved. If a main number then differs from the published report, it stops and leaves the report unchanged.
 
 The web page is then at http://127.0.0.1:8785. The tests that need the data take about 40 minutes on the same laptop, and without the data they are skipped. For the page tests you need Node.js 24. Run `npm install` and then `npm test`. To repeat the cloud test, follow [specs/live-test.md](specs/live-test.md). It creates resources in your own Google Cloud project.
 

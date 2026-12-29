@@ -68,7 +68,8 @@ thead th { border-top: 0; font-size: .92rem; color: var(--soft); font-weight: 60
 tbody th { font-weight: 650; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
 .pair p { margin-top: 8px; color: var(--soft); }
-#live .table { margin-top: 36px; }
+#live .table, #problem .table, #system .table { margin-top: 36px; }
+#live table, #problem table, #system table { font-variant-numeric: normal; }
 
 [role="tablist"] { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 18px; }
 .enlarge { display: block; width: 100%; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; cursor: zoom-in; }
@@ -92,5 +93,6 @@ dialog img { width: 100%; min-width: 900px; height: auto; } dialog::backdrop { b
   .step { min-height: 84vh; justify-content: flex-end; padding-bottom: 14vh; }
   .flow, .pair, .choices, .shots { grid-template-columns: 1fr; } .phone { max-width: 260px; }
   #dots { aspect-ratio: 1 / 1; }
+  #system table { min-width: 680px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .step { opacity: 1; min-height: 0; padding: 20px 0; transition: none; } .stage { position: static; } }

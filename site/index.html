@@ -22,7 +22,7 @@
 <header class="night" id="hero">
   <nav aria-label="Sections">
     <a class="brand" href="#hero">Tarmac Wait</a>
-    <span class="links"><a href="#denver">Story</a><a href="#film">Film</a><a href="#result">Results</a><a href="#live">Test</a><a href="#system">System</a><a href="#limits">Limits</a></span>
+    <span class="links"><a href="#problem">Problem</a><a href="#denver">Story</a><a href="#system">Solution</a><a href="#result">Results</a><a href="#live">Test</a><a href="#limits">Limits</a></span>
   </nav>
   <canvas id="line" role="img" aria-label="Each dot is one flight in Denver on March 6, 2026. Dots move right while the flights wait. At 12:01 pm, 94 flights are between the gate and the runway."></canvas>
   <div class="hero-text">
@@ -34,10 +34,29 @@
 </header>
 
 <main id="main">
+<section id="problem">
+  <div class="wrap">
+    <h2>An airline must decide before it knows when a flight will take off.</h2>
+    <p class="intro">The person who follows departures in the airline's operations center needs an estimate for each waiting flight, and needs to know how far to trust it. These decisions depend on the remaining wait.</p>
+    <div class="table" tabindex="0" role="region" aria-label="Decisions that depend on the wait"><table>
+      <thead><tr><th scope="col">Decision</th><th scope="col">Why the remaining wait matters</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">What to tell the passengers</th><td>US rules require the airline to inform passengers once a tarmac delay exceeds 30 minutes.</td></tr>
+        <tr><th scope="row">Whether to protect connections</th><td>Staff can rebook passengers or hold a later flight only while there is still time.</td></tr>
+        <tr><th scope="row">Whether the crew can finish the trip</th><td>A crew may work a limited number of hours, and the wait uses some of them.</td></tr>
+        <tr><th scope="row">Whether to bring the flight back</th><td>On a domestic flight, passengers must have the chance to get off before the delay exceeds three hours. Safety, security and air traffic control are exceptions.</td></tr>
+      </tbody></table></div>
+    <div class="pair">
+      <div><h3>How often it happens</h3><p>From July 2025 to September 2026, flights at 30 large US airports waited more than 30 minutes 697,908 times. That is about 1 in 8 departures from the gate. In 8,790 cases the wait passed two hours, and 45% of those flights went back to the gate.</p></div>
+      <div><h3>What the rule counts</h3><p>The limits come from <a href="https://www.law.cornell.edu/cfr/text/14/259.4">14 CFR 259.4</a>, and the limit for international flights is four hours. For a departing flight, the rule counts from the moment the main door closes. This project counts from the moment the flight leaves the gate.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="denver">
   <div class="wrap">
     <h2>Two flights left one minute apart. One took off, and one came back.</h2>
-    <p class="intro">Someone in the airline's operations center has to tell the crew and the passengers what to expect. Both of these flights waited longer than the model's first estimates.</p>
+    <p class="intro">This is the problem on one snowy morning in Denver. Both of these flights waited longer than the model's first estimates.</p>
   </div>
   <div class="wrap scrolly">
     <div class="stage"><canvas id="two" role="img" aria-label="Chart from 11 am to 3 pm. United 2154 to Burbank leaves the gate at 11:30 and takes off at 1:40 pm. United 1013 to Los Angeles leaves at 11:31 and is back at the gate at 2:26 pm. The line grows to 94 flights at 12:01 pm."></canvas></div>
@@ -61,6 +80,40 @@
       <li><h3>Check for hindsight</h3><p>A second program replays the day event by event. It never sees a later event, and it must find the same facts.</p></li>
     </ol>
     <figure class="shots"><img src="media/app.webp" width="1200" height="800" alt="The app shows Denver on March 6, 2026, with the clock, the line and the estimates for each waiting flight." loading="lazy"><img class="phone" src="media/phone.webp" width="390" height="800" alt="The app on a phone shows the estimates and what happened to each flight." loading="lazy"></figure>
+  </div>
+</section>
+
+<section id="system">
+  <div class="wrap">
+    <h2>A cloud service follows the line and stores each estimate.</h2>
+    <p class="intro">A program on one computer learns from past flights and saves a trained model. A cloud service uses this model. The service receives events one by one, keeps the departure line up to date and stores an estimate for each waiting flight.</p>
+    <div class="table" tabindex="0" role="region" aria-label="Engineering problems and solutions"><table>
+      <thead><tr><th scope="col">Engineering problem</th><th scope="col">What was built</th><th scope="col">How it was checked</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The public files hold single flights and no departure line.</th><td>Code finds each wait and works out who was waiting at each minute.</td><td>Tests cover normal flights, returns to the gate and cancelled flights.</td></tr>
+        <tr><th scope="row">A model trained on past data can see the future by mistake.</th><td>A second program computes the same 39 facts from events in time order.</td><td>Tests require equal facts from both programs. Another test changes later events and requires that no earlier fact moves.</td></tr>
+        <tr><th scope="row">One number hides how uncertain a wait is.</th><td>The model gives the chance of takeoff within nine time spans and turns the chances into two times.</td><td>The model was tested on 15 later months against two simpler methods.</td></tr>
+        <tr><th scope="row">Messages can arrive twice or too early.</th><td>The service skips repeats. It refuses an early message, so that Pub/Sub sends it again.</td><td>The service recognized all 242 repeats in the cloud test.</td></tr>
+        <tr><th scope="row">The service can be replaced while flights are waiting.</th><td>The service stores each message in Firestore before it changes the line. A new instance reads the messages back.</td><td>A new instance rebuilt the line from 2,601 messages in 11 seconds.</td></tr>
+      </tbody></table></div>
+    <h3 class="apart">The system in diagrams</h3>
+    <p>These diagrams show the system as it ran on Google Cloud on December 29, 2026. The cloud parts no longer exist. The web page holds only saved days. Press a diagram to enlarge it.</p>
+    <div role="tablist" aria-label="Diagrams"><button type="button" role="tab" id="t-system" aria-controls="p-system" aria-selected="true">System</button><button type="button" role="tab" id="t-decisions" aria-controls="p-decisions" aria-selected="false" tabindex="-1">Decisions</button><button type="button" role="tab" id="t-sequence" aria-controls="p-sequence" aria-selected="false" tabindex="-1">Sequence</button><button type="button" role="tab" id="t-states" aria-controls="p-states" aria-selected="false" tabindex="-1">Flights</button><button type="button" role="tab" id="t-data" aria-controls="p-data" aria-selected="false" tabindex="-1">Data</button><button type="button" role="tab" id="t-failure" aria-controls="p-failure" aria-selected="false" tabindex="-1">Failure</button><button type="button" role="tab" id="t-access" aria-controls="p-access" aria-selected="false" tabindex="-1">Access</button><button type="button" role="tab" id="t-delivery" aria-controls="p-delivery" aria-selected="false" tabindex="-1">Delivery</button></div>
+    <div role="tabpanel" id="p-system" aria-labelledby="t-system"><button class="enlarge" type="button" aria-label="Enlarge the diagram: System"><img src="diagrams/system.webp" width="2926" height="1576" alt="The sender, the messages, the service and the database on Google Cloud." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-decisions" aria-labelledby="t-decisions" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Decisions"><img src="diagrams/decisions.webp" width="2726" height="1016" alt="Code, the model and the person who follows departures each decide different things." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-sequence" aria-labelledby="t-sequence" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Sequence"><img src="diagrams/sequence.webp" width="2722" height="1590" alt="The order of the messages during one minute of the day." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-states" aria-labelledby="t-states" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Flights"><img src="diagrams/states.webp" width="2722" height="952" alt="What can happen to one waiting flight." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-data" aria-labelledby="t-data" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Data"><img src="diagrams/data.webp" width="2726" height="1104" alt="The path from the raw files to the web page." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-failure" aria-labelledby="t-failure" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Failure"><img src="diagrams/failure.webp" width="2722" height="1328" alt="Four problems, how each one is noticed and what happened." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-access" aria-labelledby="t-access" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Access"><img src="diagrams/access.webp" width="2722" height="934" alt="A table of who could use each part during the test." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-delivery" aria-labelledby="t-delivery" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Delivery"><img src="diagrams/delivery.webp" width="2725" height="776" alt="The steps from the plan to the deleted cloud parts." loading="lazy"></button></div>
+    <h3 class="apart">Choices and what they cost</h3>
+    <dl class="choices">
+      <div><dt>Every message is stored before it changes the line.</dt><dd>A new service can rebuild the line at any time. Each message costs one database write, and the rebuild took 11 seconds at the middle of the day.</dd></div>
+      <div><dt>One message is handled at a time.</dt><dd>The order is always right. The test covered one airport, and it does not show how many airports one service can follow.</dd></div>
+      <div><dt>Flights that return to the gate stay in the test.</dt><dd>The scores include the hardest cases. A test without these flights would look better than the truth.</dd></div>
+      <div><dt>The web page replays 60 saved days.</dt><dd>It needs no server. A visitor cannot open other days or a flight of today.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -109,29 +162,6 @@
   </div>
 </section>
 
-<section id="system">
-  <div class="wrap">
-    <h2>The system behind the estimates</h2>
-    <p class="intro">These diagrams show the system as it ran on Google Cloud on December 29, 2026. The cloud parts no longer exist. The web page holds only saved days. Press a diagram to enlarge it.</p>
-    <div role="tablist" aria-label="Diagrams"><button type="button" role="tab" id="t-system" aria-controls="p-system" aria-selected="true">System</button><button type="button" role="tab" id="t-decisions" aria-controls="p-decisions" aria-selected="false" tabindex="-1">Decisions</button><button type="button" role="tab" id="t-sequence" aria-controls="p-sequence" aria-selected="false" tabindex="-1">Sequence</button><button type="button" role="tab" id="t-states" aria-controls="p-states" aria-selected="false" tabindex="-1">Flights</button><button type="button" role="tab" id="t-data" aria-controls="p-data" aria-selected="false" tabindex="-1">Data</button><button type="button" role="tab" id="t-failure" aria-controls="p-failure" aria-selected="false" tabindex="-1">Failure</button><button type="button" role="tab" id="t-access" aria-controls="p-access" aria-selected="false" tabindex="-1">Access</button><button type="button" role="tab" id="t-delivery" aria-controls="p-delivery" aria-selected="false" tabindex="-1">Delivery</button></div>
-    <div role="tabpanel" id="p-system" aria-labelledby="t-system"><button class="enlarge" type="button" aria-label="Enlarge the diagram: System"><img src="diagrams/system.webp" width="2926" height="1576" alt="The sender, the messages, the service and the database on Google Cloud." loading="lazy"></button></div>
-    <div role="tabpanel" id="p-decisions" aria-labelledby="t-decisions" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Decisions"><img src="diagrams/decisions.webp" width="2726" height="1016" alt="Code, the model and the person who follows departures each decide different things." loading="lazy"></button></div>
-    <div role="tabpanel" id="p-sequence" aria-labelledby="t-sequence" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Sequence"><img src="diagrams/sequence.webp" width="2722" height="1590" alt="The order of the messages during one minute of the day." loading="lazy"></button></div>
-    <div role="tabpanel" id="p-states" aria-labelledby="t-states" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Flights"><img src="diagrams/states.webp" width="2722" height="952" alt="What can happen to one waiting flight." loading="lazy"></button></div>
-    <div role="tabpanel" id="p-data" aria-labelledby="t-data" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Data"><img src="diagrams/data.webp" width="2726" height="1104" alt="The path from the raw files to the web page." loading="lazy"></button></div>
-    <div role="tabpanel" id="p-failure" aria-labelledby="t-failure" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Failure"><img src="diagrams/failure.webp" width="2722" height="1328" alt="Four problems, how each one is noticed and what happened." loading="lazy"></button></div>
-    <div role="tabpanel" id="p-access" aria-labelledby="t-access" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Access"><img src="diagrams/access.webp" width="2722" height="934" alt="A table of who could use each part during the test." loading="lazy"></button></div>
-    <div role="tabpanel" id="p-delivery" aria-labelledby="t-delivery" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Delivery"><img src="diagrams/delivery.webp" width="2725" height="776" alt="The steps from the plan to the deleted cloud parts." loading="lazy"></button></div>
-    <h3 class="apart">Choices and what they cost</h3>
-    <dl class="choices">
-      <div><dt>Every message is stored before it changes the line.</dt><dd>A new service can rebuild the line at any time. Each message costs one database write, and the rebuild took 11 seconds at the middle of the day.</dd></div>
-      <div><dt>One message is handled at a time.</dt><dd>The order is always right. The test covered one airport, and it does not show how many airports one service can follow.</dd></div>
-      <div><dt>Flights that return to the gate stay in the test.</dt><dd>The scores include the hardest cases. A test without these flights would look better than the truth.</dd></div>
-      <div><dt>The web page replays 60 saved days.</dt><dd>It needs no server. A visitor cannot open other days or a flight of today.</dd></div>
-    </dl>
-  </div>
-</section>
-
 <section id="failures">
   <div class="wrap">
     <h2>What did not work</h2>
@@ -151,6 +181,9 @@
       <li>The records hold no cargo flights, private flights, foreign airlines or small airlines, so the real line is longer.</li>
       <li>It does not see runway changes, deicing or air traffic control programs, and it does not know why a flight waits.</li>
       <li>The public records arrive weeks later. A live version would need the same events as they happen, and an airline feed may be late or incomplete.</li>
+      <li>After two hours of waiting, the model can give no 8 of 10 time for 80% of the flights. The app then shows "Over 2 hours".</li>
+      <li>The test leaves out 1,662 departures from the gate with no known end, out of about 5.7 million. Of these, 1,224 belong to flights that returned to the gate more than once.</li>
+      <li>It has not measured money saved or connections kept. No airline uses it.</li>
       <li>The cloud test replaced the service in a planned way. A sudden crash was not tested.</li>
     </ul>
   </div>

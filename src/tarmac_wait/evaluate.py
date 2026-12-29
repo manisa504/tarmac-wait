@@ -92,7 +92,7 @@ def main(name):
     out, saved = Path("reports/results.json"), Path("data/work/methods.pkl")
     results = json.loads(out.read_text()) if out.is_file() else {}
     old = results.get(name)
-    if name == "test" and old is None:
+    if name == "test" and (old is None or not saved.is_file()):  # a fresh clone has the report and no trained methods
         past = pd.read_parquet("data/work/cases.parquet", filters=[("date", "<", TEST_START)])
         methods = {"airport_record": AirportRecord().fit(past, HORIZONS), "queue_rule": QueueRule().fit(past, HORIZONS), "model": Model().fit(past, HORIZONS)}
         saved.write_bytes(pickle.dumps(methods))
