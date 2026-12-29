@@ -75,3 +75,22 @@ def test_a_whole_day_with_repeats_and_restarts():
     r = compare(store.read("r"), model, "DEN", "2026-03-06", day)
     print(len(todo), r)
     assert r["expected"] == 2074 and r["missing"] == 0 and r["largest_difference"] < 0.001
+
+
+def test_an_expired_sign_in_is_renewed(monkeypatch):
+    import io
+    import urllib.error
+    from types import SimpleNamespace
+
+    from tarmac_wait import live_send
+    tokens, seen = iter(["old", "new"]), []
+
+    def answer(r, **_):
+        seen.append(r.headers["Authorization"])
+        if seen[-1] == "Bearer old":
+            raise urllib.error.HTTPError(r.full_url, 401, "Unauthorized", {}, None)
+        return io.StringIO("{}")
+    monkeypatch.setattr(live_send.subprocess, "run", lambda *_, **__: SimpleNamespace(stdout=next(tokens)))
+    monkeypatch.setattr(live_send.urllib.request, "urlopen", answer)
+    monkeypatch.setattr(live_send.time, "sleep", lambda _: None)
+    assert live_send.Google().call("https://example.com") == {} and seen == ["Bearer old", "Bearer new"]

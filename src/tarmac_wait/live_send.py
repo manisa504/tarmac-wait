@@ -39,6 +39,8 @@ class Google:
             except (urllib.error.URLError, TimeoutError) as e:
                 if wait is None or getattr(e, "code", 500) in (400, 403, 404):
                     raise
+                if getattr(e, "code", 500) == 401:
+                    self.until = 0  # the sign-in has expired, so the next try asks for a new one
                 time.sleep(wait)
 
 
