@@ -6,7 +6,7 @@ Status: planned. Nothing has been created.
 Does the stream version give the same estimates when real messages arrive over a network, when messages repeat and when the service restarts?
 
 ## The day
-Denver, March 6, 2026, replayed 60 times faster than real time. One replay takes 24 minutes. The operating day has 845 departures and 2,074 estimates. With the seven hours before it, the replay has 2,945 events. One clock message per minute brings the total to about 4,800 messages.
+Denver, March 6, 2026, replayed 60 times faster than real time. The operating day has 845 departures and 2,074 estimates. With the seven hours before it, the replay has 2,945 events and takes 31 minutes. One clock message per minute brings the total to about 4,800 messages.
 
 ## Parts
 1. A program on the Mac sends the events and the clock messages in order, with a number on each message.
