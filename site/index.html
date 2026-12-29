@@ -9,6 +9,8 @@
 <meta property="og:title" content="Tarmac Wait">
 <meta property="og:description" content="A flight left the gate 45 minutes ago and has not taken off. How much longer will it wait?">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://manisa504.github.io/tarmac-wait/">
+<meta property="og:image" content="https://manisa504.github.io/tarmac-wait/media/poster.jpg">
 <meta name="theme-color" content="#0b1626">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,7 +28,7 @@
   <div class="hero-text">
     <h1>At 12:01 pm, 94 flights had left the gate in Denver and were not in the air yet.</h1>
     <p>Each dot is one real flight on March 6, 2026. Once a flight has waited 30 minutes, this project estimates how much longer it will wait. It uses only what was known at that minute.</p>
-    <p class="actions"><a class="button" href="#denver">Follow two of the flights</a><button class="button quiet" id="again" type="button">Play the morning again</button></p>
+    <p class="actions"><a class="button" href="https://tarmac-wait.vercel.app/#/day/DEN-2026-03-06">Replay the day yourself</a><a class="button quiet" href="#film">Watch the film</a><button class="button quiet" id="again" type="button">Play the morning again</button></p>
   </div>
   <p class="key"><span class="fresh"></span>under 30 minutes <span class="late"></span>30 minutes or more <span class="long"></span>2 hours or more, or back to the gate. This is a replay of public records and a research demo.</p>
 </header>
@@ -157,7 +159,8 @@
 
 <footer class="night">
   <div class="wrap">
-    <p class="small">Built by Manisha Shah. Flight data: US Bureau of Transportation Statistics, Reporting Carrier On-Time Performance. Weather: Iowa Environmental Mesonet. Font: Schibsted Grotesk, SIL Open Font License. Google Cloud icons belong to Google. No airline, airport or agency endorses this project.</p>
+    <p><a class="button" href="https://tarmac-wait.vercel.app">Replay a day at your airport</a></p>
+    <p class="small">Built by Manisha Shah. Flight data: US Bureau of Transportation Statistics, Reporting Carrier On-Time Performance. Weather: Iowa Environmental Mesonet. Font: Schibsted Grotesk, SIL Open Font License. Google Cloud icons belong to Google. <a href="https://github.com/manisa504/tarmac-wait">The code and the reports are on GitHub.</a> No airline, airport or agency endorses this project.</p>
   </div>
 </footer>
 <dialog id="large" aria-label="Enlarged diagram"><button id="close" type="button">Close</button><img src="diagrams/system.webp" alt=""></dialog>

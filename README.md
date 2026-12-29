@@ -9,7 +9,7 @@ A flight left the gate 45 minutes ago and has not taken off. How much longer wil
 
 This is a research demo by Manisha Shah. It shows no live flights. No airline, airport or agency endorses it.
 
-**[Watch the film, 76 seconds](site/media/film.mp4)**
+**[Replay a day](https://tarmac-wait.vercel.app)** · **[Read the story page](https://manisa504.github.io/tarmac-wait/)** · **[Watch the film, 76 seconds](https://manisa504.github.io/tarmac-wait/#film)**
 
 **Contents:** [The problem](#the-problem) · [Without this project](#what-if-this-project-did-not-exist) · [The application](#the-application) · [How it works](#how-one-flight-gets-its-estimate) · [Results](#results) · [Architecture](#architecture) · [Failure and recovery](#failure-and-recovery) · [Decisions](#design-decisions-and-what-each-one-cost) · [Delivery](#delivery) · [What did not work](#what-did-not-work) · [Limits](#known-limits) · [Run it](#run-it)
 
@@ -140,6 +140,7 @@ The Denver day went through Google Cloud three times at 60 times real speed, wit
 | Run on Google Cloud after the owner approved it | [live/create.sh](live/create.sh) and [reports/live.json](reports/live.json) |
 | Delete the cloud parts | [live/delete.sh](live/delete.sh) and [specs/live-test.md](specs/live-test.md) |
 | Tell the story | [site/](site) and [video/](video) |
+| Publish a demo of 60 saved days on Vercel | [vercel.json](vercel.json) and [web/data/](web/data) |
 
 ## What did not work
 1. **The first cloud replay stopped after about 5 minutes.** The sender's Google sign-in had expired. The sender now signs in again and repeats the message. All three replays then ran from the start.

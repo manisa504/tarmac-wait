@@ -200,8 +200,8 @@ def access():
 
 
 def delivery():
-    p = Page("delivery", "Delivery", "from idea to a tested system", "Every finished step has a report or a test in the repository. Dashed steps are not done.", 1400, 420)
-    steps = [("Plan", "pass rule written before the test", 0), ("Local build", "line, model, page and tests", 0), ("Test", "15 months, then one closed month", 0), ("Google Cloud", "three replays of one day", 0), ("Clean up", "all parts deleted and checked", 0), ("Publish", "GitHub, story page and a public demo", 1)]
+    p = Page("delivery", "Delivery", "from idea to a tested system", "Every finished step has a report or a test in the repository.", 1400, 420)
+    steps = [("Plan", "pass rule written before the test", 0), ("Local build", "line, model, page and tests", 0), ("Test", "15 months, then one closed month", 0), ("Google Cloud", "three replays of one day", 0), ("Clean up", "all parts deleted and checked", 0), ("Publish", "GitHub, story page and a public demo", 0)]
     for k, (a, b, later) in enumerate(steps):
         p.box(f"d{k}", 40 + k * 226, 130, f"<b>{a}</b><br>{b}", w=186, h=96, fill="plain" if later else "good", dashed=bool(later))
         if k:
