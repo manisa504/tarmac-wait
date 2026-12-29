@@ -1,0 +1,12 @@
+/data/
+/drafts/
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.DS_Store
+.env*
+.vercel
+node_modules/
+test-results/
+video/out/
