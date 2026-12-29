@@ -1311,5 +1311,1308 @@
    ]
   },
   "code": "c500a77"
+ },
+ "october": {
+  "first_date": "2026-10-01",
+  "last_date": "2026-10-31",
+  "cases": 61105,
+  "attempts": 45704,
+  "back_to_gate": 1210,
+  "methods": {
+   "airport_record": {
+    "brier": 0.11538341363210472,
+    "middle_miss_minutes": 5.260805884698991,
+    "mean_miss_minutes": 8.315257096832076,
+    "under_half_mark": 0.5143605269617871,
+    "under_most_mark": 0.8326159888716145,
+    "no_half_mark": 0.0019638327469110547,
+    "no_most_mark": 0.02510432861467965,
+    "off_by_half_mark": 0.5145855538247109,
+    "off_by_most_mark": 0.8348693156065871,
+    "auc_not_off_within_30": 0.644850191864962
+   },
+   "queue_rule": {
+    "brier": 0.1038773143749469,
+    "middle_miss_minutes": 4.013976831084722,
+    "mean_miss_minutes": 7.215104457398516,
+    "under_half_mark": 0.49246379183372885,
+    "under_most_mark": 0.8200310940184927,
+    "no_half_mark": 0.000572784551182391,
+    "no_most_mark": 0.019900171835365355,
+    "off_by_half_mark": 0.4926314065826101,
+    "off_by_most_mark": 0.8223045968374827,
+    "auc_not_off_within_30": 0.7046072514227244
+   },
+   "model": {
+    "brier": 0.09679217699683955,
+    "middle_miss_minutes": 3.823107207311324,
+    "mean_miss_minutes": 6.901419220694795,
+    "under_half_mark": 0.4708452663448163,
+    "under_most_mark": 0.7853039849439489,
+    "no_half_mark": 0.0008837247361099746,
+    "no_most_mark": 0.03747647492021929,
+    "off_by_half_mark": 0.47098327627721087,
+    "off_by_most_mark": 0.7883703136954858,
+    "auc_not_off_within_30": 0.7908510930990937
+   }
+  },
+  "change_against_queue_rule": -0.06820678240230038,
+  "change_interval": [
+   -0.07614432169160565,
+   -0.05940425495644714
+  ],
+  "difference_interval": [
+   -0.007995030159038656,
+   -0.006197790010212687
+  ],
+  "passed": true,
+  "groups": {
+   "mark 30": {
+    "cases": 45704,
+    "back_share": 0.026474706809032033,
+    "model": {
+     "brier": 0.08214545592594491,
+     "middle_miss_minutes": 3.5178319183375795,
+     "mean_miss_minutes": 6.230405373512974,
+     "under_half_mark": 0.46621739891475583,
+     "under_most_mark": 0.7855548748468405,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.0036101872921407317,
+     "off_by_half_mark": 0.46621739891475583,
+     "off_by_most_mark": 0.7855464546871912
+    },
+    "queue_rule": {
+     "brier": 0.08719638186659887,
+     "middle_miss_minutes": 3.8173640407886538,
+     "mean_miss_minutes": 6.495834270360942,
+     "under_half_mark": 0.4779231577104849,
+     "under_most_mark": 0.815792928408892,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.0005251181515841065,
+     "off_by_half_mark": 0.4779231577104849,
+     "off_by_most_mark": 0.815915061295972
+    }
+   },
+   "mark 45": {
+    "cases": 10244,
+    "back_share": 0.06159703240921515,
+    "model": {
+     "brier": 0.12123231802705835,
+     "middle_miss_minutes": 4.687789698210235,
+     "mean_miss_minutes": 8.017167071056509,
+     "under_half_mark": 0.49082389691526745,
+     "under_most_mark": 0.7978328777821163,
+     "no_half_mark": 9.761811792268645e-05,
+     "no_most_mark": 0.06218274111675127,
+     "off_by_half_mark": 0.49077418724982913,
+     "off_by_most_mark": 0.7997293640054127
+    },
+    "queue_rule": {
+     "brier": 0.13305081352999237,
+     "middle_miss_minutes": 5.67821377013908,
+     "mean_miss_minutes": 8.51369069423433,
+     "under_half_mark": 0.5423662631784459,
+     "under_most_mark": 0.8478133541585319,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.0065404139008199925,
+     "off_by_half_mark": 0.5423662631784459,
+     "off_by_most_mark": 0.8479905669647244
+    }
+   },
+   "mark 60": {
+    "cases": 2995,
+    "back_share": 0.11552587646076795,
+    "model": {
+     "brier": 0.16523878429810282,
+     "middle_miss_minutes": 6.680353743763561,
+     "mean_miss_minutes": 10.393662698220574,
+     "under_half_mark": 0.47545909849749585,
+     "under_most_mark": 0.7839732888146912,
+     "no_half_mark": 0.000667779632721202,
+     "no_most_mark": 0.17963272120200333,
+     "off_by_half_mark": 0.47544269963247576,
+     "off_by_most_mark": 0.796092796092796
+    },
+    "queue_rule": {
+     "brier": 0.1815051070743675,
+     "middle_miss_minutes": 7.875252380531078,
+     "mean_miss_minutes": 10.964490847582583,
+     "under_half_mark": 0.5198664440734557,
+     "under_most_mark": 0.8317195325542571,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.025041736227045076,
+     "off_by_half_mark": 0.5198664440734557,
+     "off_by_most_mark": 0.8318493150684931
+    }
+   },
+   "mark 75": {
+    "cases": 1195,
+    "back_share": 0.1707112970711297,
+    "model": {
+     "brier": 0.18303655877062283,
+     "middle_miss_minutes": 7.70500171255323,
+     "mean_miss_minutes": 10.923621648501015,
+     "under_half_mark": 0.46527196652719666,
+     "under_most_mark": 0.7707112970711297,
+     "no_half_mark": 0.0008368200836820083,
+     "no_most_mark": 0.3196652719665272,
+     "off_by_half_mark": 0.4656616415410385,
+     "off_by_most_mark": 0.8007380073800738
+    },
+    "queue_rule": {
+     "brier": 0.2011629281134985,
+     "middle_miss_minutes": 9.295779976788927,
+     "mean_miss_minutes": 11.63058219850701,
+     "under_half_mark": 0.5355648535564853,
+     "under_most_mark": 0.8217573221757322,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.0694560669456067,
+     "off_by_half_mark": 0.5355648535564853,
+     "off_by_most_mark": 0.8246402877697842
+    }
+   },
+   "mark 90": {
+    "cases": 518,
+    "back_share": 0.23745173745173745,
+    "model": {
+     "brier": 0.20200408086768162,
+     "middle_miss_minutes": 9.573828114443192,
+     "mean_miss_minutes": 12.540488268930703,
+     "under_half_mark": 0.4980694980694981,
+     "under_most_mark": 0.7258687258687259,
+     "no_half_mark": 0.005791505791505791,
+     "no_most_mark": 0.4613899613899614,
+     "off_by_half_mark": 0.4970873786407767,
+     "off_by_most_mark": 0.7741935483870968
+    },
+    "queue_rule": {
+     "brier": 0.21747572152732833,
+     "middle_miss_minutes": 12.91419330662039,
+     "mean_miss_minutes": 12.992020024150252,
+     "under_half_mark": 0.5386100386100386,
+     "under_most_mark": 0.7625482625482626,
+     "no_half_mark": 0.0,
+     "no_most_mark": 1.0,
+     "off_by_half_mark": 0.5386100386100386,
+     "off_by_most_mark": null
+    }
+   },
+   "mark 105": {
+    "cases": 249,
+    "back_share": 0.3172690763052209,
+    "model": {
+     "brier": 0.21688413900443496,
+     "middle_miss_minutes": 10.934509572534914,
+     "mean_miss_minutes": 16.714496791502377,
+     "under_half_mark": 0.4819277108433735,
+     "under_most_mark": 0.6626506024096386,
+     "no_half_mark": 0.008032128514056224,
+     "no_most_mark": 0.6184738955823293,
+     "off_by_half_mark": 0.4777327935222672,
+     "off_by_most_mark": 0.7578947368421053
+    },
+    "queue_rule": {
+     "brier": 0.2292134402765869,
+     "middle_miss_minutes": 12.64881927878358,
+     "mean_miss_minutes": 13.600853174515942,
+     "under_half_mark": 0.5060240963855421,
+     "under_most_mark": 0.6827309236947792,
+     "no_half_mark": 0.0,
+     "no_most_mark": 1.0,
+     "off_by_half_mark": 0.5060240963855421,
+     "off_by_most_mark": null
+    }
+   },
+   "mark 120": {
+    "cases": 116,
+    "back_share": 0.4051724137931034,
+    "model": {
+     "brier": 0.24290472184977732,
+     "middle_miss_minutes": 15.034063602836888,
+     "mean_miss_minutes": 24.775854321773416,
+     "under_half_mark": 0.4396551724137931,
+     "under_most_mark": 0.5948275862068966,
+     "no_half_mark": 0.10344827586206896,
+     "no_most_mark": 0.7931034482758621,
+     "off_by_half_mark": 0.4423076923076923,
+     "off_by_most_mark": 0.7083333333333334
+    },
+    "queue_rule": {
+     "brier": 0.2357553679228426,
+     "middle_miss_minutes": 14.800556321505454,
+     "mean_miss_minutes": 15.178715277452886,
+     "under_half_mark": 0.5172413793103449,
+     "under_most_mark": 0.5948275862068966,
+     "no_half_mark": 0.017241379310344827,
+     "no_most_mark": 1.0,
+     "off_by_half_mark": 0.5263157894736842,
+     "off_by_most_mark": null
+    }
+   },
+   "mark 135": {
+    "cases": 56,
+    "back_share": 0.5535714285714286,
+    "model": {
+     "brier": 0.22649229564625856,
+     "middle_miss_minutes": 11.718630029203755,
+     "mean_miss_minutes": 31.159938998362513,
+     "under_half_mark": 0.35714285714285715,
+     "under_most_mark": 0.44642857142857145,
+     "no_half_mark": 0.26785714285714285,
+     "no_most_mark": 0.9821428571428571,
+     "off_by_half_mark": 0.36585365853658536,
+     "off_by_most_mark": 0.0
+    },
+    "queue_rule": {
+     "brier": 0.2384588991077651,
+     "middle_miss_minutes": 30.619562798839013,
+     "mean_miss_minutes": 33.75021516518953,
+     "under_half_mark": 0.44642857142857145,
+     "under_most_mark": 0.44642857142857145,
+     "no_half_mark": 0.08928571428571429,
+     "no_most_mark": 1.0,
+     "off_by_half_mark": 0.47058823529411764,
+     "off_by_most_mark": null
+    }
+   },
+   "mark 150": {
+    "cases": 24,
+    "back_share": 0.75,
+    "model": {
+     "brier": 0.19664469180838773,
+     "middle_miss_minutes": 14.883607233359413,
+     "mean_miss_minutes": 33.234081812783806,
+     "under_half_mark": 0.25,
+     "under_most_mark": 0.25,
+     "no_half_mark": 0.5833333333333334,
+     "no_most_mark": 1.0,
+     "off_by_half_mark": 0.5,
+     "off_by_most_mark": null
+    },
+    "queue_rule": {
+     "brier": 0.19398885532867072,
+     "middle_miss_minutes": 112.5,
+     "mean_miss_minutes": 112.5,
+     "under_half_mark": 0.25,
+     "under_most_mark": 0.25,
+     "no_half_mark": 1.0,
+     "no_most_mark": 1.0,
+     "off_by_half_mark": null,
+     "off_by_most_mark": null
+    }
+   },
+   "mark 165": {
+    "cases": 4,
+    "back_share": 1.0,
+    "model": {
+     "brier": 0.09127294596662042,
+     "middle_miss_minutes": NaN,
+     "mean_miss_minutes": NaN,
+     "under_half_mark": 0.0,
+     "under_most_mark": 0.0,
+     "no_half_mark": 1.0,
+     "no_most_mark": 1.0,
+     "off_by_half_mark": null,
+     "off_by_most_mark": null
+    },
+    "queue_rule": {
+     "brier": 0.036551382123333274,
+     "middle_miss_minutes": NaN,
+     "mean_miss_minutes": NaN,
+     "under_half_mark": 0.0,
+     "under_most_mark": 0.0,
+     "no_half_mark": 1.0,
+     "no_most_mark": 1.0,
+     "off_by_half_mark": null,
+     "off_by_most_mark": null
+    }
+   },
+   "airport ATL": {
+    "cases": 972,
+    "back_share": 0.11625514403292181,
+    "model": {
+     "brier": 0.13248083866612514,
+     "middle_miss_minutes": 3.9443336773176823,
+     "mean_miss_minutes": 7.655790453608186,
+     "under_half_mark": 0.49176954732510286,
+     "under_most_mark": 0.7952674897119342,
+     "no_half_mark": 0.00205761316872428,
+     "no_most_mark": 0.1646090534979424,
+     "off_by_half_mark": 0.49072164948453606,
+     "off_by_most_mark": 0.8115763546798029
+    },
+    "queue_rule": {
+     "brier": 0.15204777341956502,
+     "middle_miss_minutes": 3.8173640407886538,
+     "mean_miss_minutes": 7.322197386153884,
+     "under_half_mark": 0.46399176954732513,
+     "under_most_mark": 0.7654320987654321,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.01646090534979424,
+     "off_by_half_mark": 0.46399176954732513,
+     "off_by_most_mark": 0.7635983263598326
+    }
+   },
+   "airport AUS": {
+    "cases": 516,
+    "back_share": 0.06589147286821706,
+    "model": {
+     "brier": 0.11819510811016234,
+     "middle_miss_minutes": 4.062762787123076,
+     "mean_miss_minutes": 7.337926046971073,
+     "under_half_mark": 0.4844961240310077,
+     "under_most_mark": 0.810077519379845,
+     "no_half_mark": 0.001937984496124031,
+     "no_most_mark": 0.09302325581395349,
+     "off_by_half_mark": 0.48349514563106794,
+     "off_by_most_mark": 0.8162393162393162
+    },
+    "queue_rule": {
+     "brier": 0.12617710131378893,
+     "middle_miss_minutes": 3.8173640407886538,
+     "mean_miss_minutes": 7.485501132062915,
+     "under_half_mark": 0.4437984496124031,
+     "under_most_mark": 0.7713178294573644,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.02131782945736434,
+     "off_by_half_mark": 0.4437984496124031,
+     "off_by_most_mark": 0.7722772277227723
+    }
+   },
+   "airport BNA": {
+    "cases": 525,
+    "back_share": 0.030476190476190476,
+    "model": {
+     "brier": 0.0884890992598398,
+     "middle_miss_minutes": 3.458149948301437,
+     "mean_miss_minutes": 6.537786055114019,
+     "under_half_mark": 0.5238095238095238,
+     "under_most_mark": 0.8057142857142857,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.0419047619047619,
+     "off_by_half_mark": 0.5238095238095238,
+     "off_by_most_mark": 0.8071570576540755
+    },
+    "queue_rule": {
+     "brier": 0.0893067794553651,
+     "middle_miss_minutes": 3.67821377013908,
+     "mean_miss_minutes": 6.694439455272326,
+     "under_half_mark": 0.4838095238095238,
+     "under_most_mark": 0.7942857142857143,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.007619047619047619,
+     "off_by_half_mark": 0.4838095238095238,
+     "off_by_most_mark": 0.7946257197696737
+    }
+   },
+   "airport BOS": {
+    "cases": 1586,
+    "back_share": 0.03720050441361917,
+    "model": {
+     "brier": 0.09134401034850297,
+     "middle_miss_minutes": 3.509428939002192,
+     "mean_miss_minutes": 6.789577964341908,
+     "under_half_mark": 0.46532156368221944,
+     "under_most_mark": 0.8064312736443884,
+     "no_half_mark": 0.0012610340479192938,
+     "no_most_mark": 0.0416141235813367,
+     "off_by_half_mark": 0.46464646464646464,
+     "off_by_most_mark": 0.805921052631579
+    },
+    "queue_rule": {
+     "brier": 0.0993471723927159,
+     "middle_miss_minutes": 3.8173640407886538,
+     "mean_miss_minutes": 6.899537305729278,
+     "under_half_mark": 0.5012610340479193,
+     "under_most_mark": 0.8284993694829761,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.015132408575031526,
+     "off_by_half_mark": 0.5012610340479193,
+     "off_by_most_mark": 0.8258642765685019
+    }
+   },
+   "airport BWI": {
+    "cases": 432,
+    "back_share": 0.08796296296296297,
+    "model": {
+     "brier": 0.12724416072991437,
+     "middle_miss_minutes": 4.703855038027039,
+     "mean_miss_minutes": 9.950827981498682,
+     "under_half_mark": 0.4537037037037037,
+     "under_most_mark": 0.7638888888888888,
+     "no_half_mark": 0.009259259259259259,
+     "no_most_mark": 0.10416666666666667,
+     "off_by_half_mark": 0.45794392523364486,
+     "off_by_most_mark": 0.7777777777777778
+    },
+    "queue_rule": {
+     "brier": 0.13602274955437665,
+     "middle_miss_minutes": 4.182635959211346,
+     "mean_miss_minutes": 10.101271923071142,
+     "under_half_mark": 0.4583333333333333,
+     "under_most_mark": 0.7662037037037037,
+     "no_half_mark": 0.006944444444444444,
+     "no_most_mark": 0.10185185185185185,
+     "off_by_half_mark": 0.4592074592074592,
+     "off_by_most_mark": 0.7731958762886598
+    }
+   },
+   "airport CLT": {
+    "cases": 3008,
+    "back_share": 0.036569148936170214,
+    "model": {
+     "brier": 0.08929265171407906,
+     "middle_miss_minutes": 3.704001174600054,
+     "mean_miss_minutes": 6.453493795382601,
+     "under_half_mark": 0.4797207446808511,
+     "under_most_mark": 0.7746010638297872,
+     "no_half_mark": 0.0009973404255319148,
+     "no_most_mark": 0.03490691489361702,
+     "off_by_half_mark": 0.4798668885191348,
+     "off_by_most_mark": 0.775060282466414
+    },
+    "queue_rule": {
+     "brier": 0.09436966221742416,
+     "middle_miss_minutes": 3.8173640407886538,
+     "mean_miss_minutes": 6.639520834597868,
+     "under_half_mark": 0.47506648936170215,
+     "under_most_mark": 0.7992021276595744,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.004986702127659575,
+     "off_by_half_mark": 0.47506648936170215,
+     "off_by_most_mark": 0.7995322418977614
+    }
+   },
+   "airport DAL": {
+    "cases": 101,
+    "back_share": 0.0594059405940594,
+    "model": {
+     "brier": 0.0978518614286269,
+     "middle_miss_minutes": 4.2600529168221115,
+     "mean_miss_minutes": 6.249908325140968,
+     "under_half_mark": 0.5445544554455446,
+     "under_most_mark": 0.8811881188118812,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.0594059405940594,
+     "off_by_half_mark": 0.5445544554455446,
+     "off_by_most_mark": 0.8736842105263158
+    },
+    "queue_rule": {
+     "brier": 0.10524569130316676,
+     "middle_miss_minutes": 3.8173640407886538,
+     "mean_miss_minutes": 6.256893053957677,
+     "under_half_mark": 0.5148514851485149,
+     "under_most_mark": 0.801980198019802,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.0,
+     "off_by_half_mark": 0.5148514851485149,
+     "off_by_most_mark": 0.801980198019802
+    }
+   },
+   "airport DCA": {
+    "cases": 3082,
+    "back_share": 0.06716417910447761,
+    "model": {
+     "brier": 0.11685870030803402,
+     "middle_miss_minutes": 4.842673034772833,
+     "mean_miss_minutes": 9.029329367544895,
+     "under_half_mark": 0.4682024659312135,
+     "under_most_mark": 0.773523685918235,
+     "no_half_mark": 0.006164828033744322,
+     "no_most_mark": 0.07138221933809215,
+     "off_by_half_mark": 0.4691478942213516,
+     "off_by_most_mark": 0.786512928022362
+    },
+    "queue_rule": {
+     "brier": 0.12464094942888371,
+     "middle_miss_minutes": 4.979960045426546,
+     "mean_miss_minutes": 9.479627340872089,
+     "under_half_mark": 0.46138870863075926,
+     "under_most_mark": 0.7670343932511356,
+     "no_half_mark": 0.004542504866969501,
+     "no_most_mark": 0.07268007787151201,
+     "off_by_half_mark": 0.46284224250325945,
+     "off_by_most_mark": 0.7834149755073478
+    }
+   },
+   "airport DEN": {
+    "cases": 2422,
+    "back_share": 0.05078447563996697,
+    "model": {
+     "brier": 0.08330149314964988,
+     "middle_miss_minutes": 3.160904373241878,
+     "mean_miss_minutes": 5.205160982732758,
+     "under_half_mark": 0.4838976052848885,
+     "under_most_mark": 0.7993393889347646,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.030966143682906688,
+     "off_by_half_mark": 0.4838976052848885,
+     "off_by_most_mark": 0.8014486578610993
+    },
+    "queue_rule": {
+     "brier": 0.08631234364620478,
+     "middle_miss_minutes": 3.32178622986092,
+     "mean_miss_minutes": 5.3157234620084095,
+     "under_half_mark": 0.47853014037985137,
+     "under_most_mark": 0.8290668868703551,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.002890173410404624,
+     "off_by_half_mark": 0.47853014037985137,
+     "off_by_most_mark": 0.8298136645962733
+    }
+   },
+   "airport DFW": {
+    "cases": 2299,
+    "back_share": 0.0704654197477164,
+    "model": {
+     "brier": 0.1023252168778764,
+     "middle_miss_minutes": 3.3928930807828888,
+     "mean_miss_minutes": 6.452429435481003,
+     "under_half_mark": 0.4932579382340148,
+     "under_most_mark": 0.8160069595476294,
+     "no_half_mark": 0.0013049151805132667,
+     "no_most_mark": 0.10091344062635929,
+     "off_by_half_mark": 0.4930313588850174,
+     "off_by_most_mark": 0.8277697145621674
+    },
+    "queue_rule": {
+     "brier": 0.11008706230155618,
+     "middle_miss_minutes": 3.8173640407886538,
+     "mean_miss_minutes": 6.389778434405609,
+     "under_half_mark": 0.469769464984776,
+     "under_most_mark": 0.7994780339277947,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.012179208351457155,
+     "off_by_half_mark": 0.469769464984776,
+     "off_by_most_mark": 0.7992073976221928
+    }
+   },
+   "airport DTW": {
+    "cases": 425,
+    "back_share": 0.10352941176470588,
+    "model": {
+     "brier": 0.13957569832726952,
+     "middle_miss_minutes": 4.57308559894734,
+     "mean_miss_minutes": 9.126290967185914,
+     "under_half_mark": 0.46588235294117647,
+     "under_most_mark": 0.7905882352941176,
+     "no_half_mark": 0.009411764705882352,
+     "no_most_mark": 0.20941176470588235,
+     "off_by_half_mark": 0.47030878859857483,
+     "off_by_most_mark": 0.8065476190476191
+    },
+    "queue_rule": {
+     "brier": 0.14704471521787332,
+     "middle_miss_minutes": 3.8173640407886538,
+     "mean_miss_minutes": 8.499977558594798,
+     "under_half_mark": 0.37411764705882355,
+     "under_most_mark": 0.7176470588235294,
+     "no_half_mark": 0.002352941176470588,
+     "no_most_mark": 0.042352941176470586,
+     "off_by_half_mark": 0.375,
+     "off_by_most_mark": 0.7297297297297297
+    }
+   },
+   "airport EWR": {
+    "cases": 1754,
+    "back_share": 0.04789053591790194,
+    "model": {
+     "brier": 0.11377228071625599,
+     "middle_miss_minutes": 4.055753524341165,
+     "mean_miss_minutes": 7.7303416216779475,
+     "under_half_mark": 0.4732041049030787,
+     "under_most_mark": 0.7879133409350056,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.06043329532497149,
+     "off_by_half_mark": 0.4732041049030787,
+     "off_by_most_mark": 0.7882281553398058
+    },
+    "queue_rule": {
+     "brier": 0.11828413918719907,
+     "middle_miss_minutes": 4.311107413518579,
+     "mean_miss_minutes": 7.88812499519358,
+     "under_half_mark": 0.48517673888255414,
+     "under_most_mark": 0.8055872291904219,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.01596351197263398,
+     "off_by_half_mark": 0.48517673888255414,
+     "off_by_most_mark": 0.805909617612978
+    }
+   },
+   "airport FLL": {
+    "cases": 569,
+    "back_share": 0.05272407732864675,
+    "model": {
+     "brier": 0.10434442889832374,
+     "middle_miss_minutes": 3.9985392231056816,
+     "mean_miss_minutes": 6.38926775323105,
+     "under_half_mark": 0.5553602811950791,
+     "under_most_mark": 0.8629173989455184,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.0351493848857645,
+     "off_by_half_mark": 0.5553602811950791,
+     "off_by_most_mark": 0.8670309653916212
+    },
+    "queue_rule": {
+     "brier": 0.11125994432243791,
+     "middle_miss_minutes": 3.8173640407886538,
+     "mean_miss_minutes": 6.555132804622689,
+     "under_half_mark": 0.5553602811950791,
+     "under_most_mark": 0.8541300527240774,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.0017574692442882249,
+     "off_by_half_mark": 0.5553602811950791,
+     "off_by_most_mark": 0.8538732394366197
+    }
+   },
+   "airport IAH": {
+    "cases": 1209,
+    "back_share": 0.04714640198511166,
+    "model": {
+     "brier": 0.12199685187500402,
+     "middle_miss_minutes": 4.639257572490061,
+     "mean_miss_minutes": 8.137043795826195,
+     "under_half_mark": 0.49958643507030603,
+     "under_most_mark": 0.7948717948717948,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.09511993382961124,
+     "off_by_half_mark": 0.49958643507030603,
+     "off_by_most_mark": 0.7879341864716636
+    },
+    "queue_rule": {
+     "brier": 0.12197758222665088,
+     "middle_miss_minutes": 4.182635959211346,
+     "mean_miss_minutes": 8.14770997678514,
+     "under_half_mark": 0.45905707196029777,
+     "under_most_mark": 0.7750206782464847,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.014061207609594707,
+     "off_by_half_mark": 0.45905707196029777,
+     "off_by_most_mark": 0.7734899328859061
+    }
+   },
+   "airport JFK": {
+    "cases": 3052,
+    "back_share": 0.03014416775884666,
+    "model": {
+     "brier": 0.09918558591744414,
+     "middle_miss_minutes": 4.3943376266279826,
+     "mean_miss_minutes": 7.52498810675659,
+     "under_half_mark": 0.44626474442988207,
+     "under_most_mark": 0.7834207077326344,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.02162516382699869,
+     "off_by_half_mark": 0.44626474442988207,
+     "off_by_most_mark": 0.7846617548559947
+    },
+    "queue_rule": {
+     "brier": 0.11388537064913135,
+     "middle_miss_minutes": 5.371850036264126,
+     "mean_miss_minutes": 8.430682711899946,
+     "under_half_mark": 0.5045871559633027,
+     "under_most_mark": 0.8479685452162516,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.03505897771952818,
+     "off_by_half_mark": 0.5045871559633027,
+     "off_by_most_mark": 0.8448217317487267
+    }
+   },
+   "airport LAS": {
+    "cases": 2415,
+    "back_share": 0.043478260869565216,
+    "model": {
+     "brier": 0.11165700438060161,
+     "middle_miss_minutes": 4.316513299095565,
+     "mean_miss_minutes": 7.666191183992411,
+     "under_half_mark": 0.4728778467908903,
+     "under_most_mark": 0.7817805383022775,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.012836438923395446,
+     "off_by_half_mark": 0.4728778467908903,
+     "off_by_most_mark": 0.785234899328859
+    },
+    "queue_rule": {
+     "brier": 0.12109197130995071,
+     "middle_miss_minutes": 4.8720799619925055,
+     "mean_miss_minutes": 8.447326310811636,
+     "under_half_mark": 0.5163561076604555,
+     "under_most_mark": 0.8215320910973085,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.024844720496894408,
+     "off_by_half_mark": 0.5163561076604555,
+     "off_by_most_mark": 0.8229299363057325
+    }
+   },
+   "airport LAX": {
+    "cases": 2365,
+    "back_share": 0.0587737843551797,
+    "model": {
+     "brier": 0.12459505396541382,
+     "middle_miss_minutes": 4.4632007182829145,
+     "mean_miss_minutes": 8.451359452376286,
+     "under_half_mark": 0.4312896405919662,
+     "under_most_mark": 0.7526427061310782,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.04312896405919662,
+     "off_by_half_mark": 0.4312896405919662,
+     "off_by_most_mark": 0.7560760053026956
+    },
+    "queue_rule": {
+     "brier": 0.13162314311472567,
+     "middle_miss_minutes": 4.32178622986092,
+     "mean_miss_minutes": 8.859431697154188,
+     "under_half_mark": 0.3957716701902748,
+     "under_most_mark": 0.7289640591966173,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.019873150105708247,
+     "off_by_half_mark": 0.3957716701902748,
+     "off_by_most_mark": 0.729076790336497
+    }
+   },
+   "airport LGA": {
+    "cases": 4890,
+    "back_share": 0.030265848670756646,
+    "model": {
+     "brier": 0.0941683250400505,
+     "middle_miss_minutes": 3.7875911794470962,
+     "mean_miss_minutes": 7.209594803543047,
+     "under_half_mark": 0.44969325153374234,
+     "under_most_mark": 0.7975460122699386,
+     "no_half_mark": 0.00020449897750511248,
+     "no_most_mark": 0.021063394683026586,
+     "off_by_half_mark": 0.44978523215381466,
+     "off_by_most_mark": 0.7982034677250888
+    },
+    "queue_rule": {
+     "brier": 0.104448966238487,
+     "middle_miss_minutes": 4.406691509526151,
+     "mean_miss_minutes": 7.6023712383360165,
+     "under_half_mark": 0.5292433537832311,
+     "under_most_mark": 0.8711656441717791,
+     "no_half_mark": 0.0010224948875255625,
+     "no_most_mark": 0.03210633946830266,
+     "off_by_half_mark": 0.5295803480040941,
+     "off_by_most_mark": 0.8751320515529263
+    }
+   },
+   "airport MCO": {
+    "cases": 1477,
+    "back_share": 0.052132701421800945,
+    "model": {
+     "brier": 0.11314342647038893,
+     "middle_miss_minutes": 4.740316540443135,
+     "mean_miss_minutes": 7.771029647577677,
+     "under_half_mark": 0.4732566012186865,
+     "under_most_mark": 0.7935003385240352,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.044008124576844956,
+     "off_by_half_mark": 0.4732566012186865,
+     "off_by_most_mark": 0.8016997167138811
+    },
+    "queue_rule": {
+     "brier": 0.12648802989797342,
+     "middle_miss_minutes": 5.019379382603433,
+     "mean_miss_minutes": 8.312911067654913,
+     "under_half_mark": 0.45565335138794855,
+     "under_most_mark": 0.8050101557210562,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.020311442112389978,
+     "off_by_half_mark": 0.45565335138794855,
+     "off_by_most_mark": 0.8044229440221147
+    }
+   },
+   "airport MDW": {
+    "cases": 133,
+    "back_share": 0.08270676691729323,
+    "model": {
+     "brier": 0.11397221102983505,
+     "middle_miss_minutes": 3.1096723363370953,
+     "mean_miss_minutes": 6.2112571392559595,
+     "under_half_mark": 0.44360902255639095,
+     "under_most_mark": 0.8045112781954887,
+     "no_half_mark": 0.007518796992481203,
+     "no_most_mark": 0.09022556390977443,
+     "off_by_half_mark": 0.4393939393939394,
+     "off_by_most_mark": 0.7933884297520661
+    },
+    "queue_rule": {
+     "brier": 0.11341724890877992,
+     "middle_miss_minutes": 3.348542014347419,
+     "mean_miss_minutes": 5.339342706168231,
+     "under_half_mark": 0.43609022556390975,
+     "under_most_mark": 0.7744360902255639,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.0,
+     "off_by_half_mark": 0.43609022556390975,
+     "off_by_most_mark": 0.7744360902255639
+    }
+   },
+   "airport MIA": {
+    "cases": 1177,
+    "back_share": 0.04078164825828377,
+    "model": {
+     "brier": 0.08956519372370075,
+     "middle_miss_minutes": 3.6342756751884515,
+     "mean_miss_minutes": 5.756653738393125,
+     "under_half_mark": 0.5454545454545454,
+     "under_most_mark": 0.8181818181818182,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.04078164825828377,
+     "off_by_half_mark": 0.5454545454545454,
+     "off_by_most_mark": 0.8201948627103631
+    },
+    "queue_rule": {
+     "brier": 0.09663406670471426,
+     "middle_miss_minutes": 3.8682100763424216,
+     "mean_miss_minutes": 6.208828159003005,
+     "under_half_mark": 0.5615972812234494,
+     "under_most_mark": 0.8479184367034834,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.00594732370433305,
+     "off_by_half_mark": 0.5615972812234494,
+     "off_by_most_mark": 0.8521367521367521
+    }
+   },
+   "airport MSP": {
+    "cases": 587,
+    "back_share": 0.06643952299829642,
+    "model": {
+     "brier": 0.10809788357793387,
+     "middle_miss_minutes": 3.3318416617710764,
+     "mean_miss_minutes": 6.672909991097773,
+     "under_half_mark": 0.4940374787052811,
+     "under_most_mark": 0.7938671209540034,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.05281090289608177,
+     "off_by_half_mark": 0.4940374787052811,
+     "off_by_most_mark": 0.789568345323741
+    },
+    "queue_rule": {
+     "brier": 0.11267636435195234,
+     "middle_miss_minutes": 3.1826359592113462,
+     "mean_miss_minutes": 6.8063910695348016,
+     "under_half_mark": 0.47189097103918226,
+     "under_most_mark": 0.797274275979557,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.017035775127768313,
+     "off_by_half_mark": 0.47189097103918226,
+     "off_by_most_mark": 0.7937608318890814
+    }
+   },
+   "airport ORD": {
+    "cases": 12102,
+    "back_share": 0.033630804825648654,
+    "model": {
+     "brier": 0.0831288158484944,
+     "middle_miss_minutes": 3.879418377160456,
+     "mean_miss_minutes": 6.276026041218656,
+     "under_half_mark": 0.4770285903156503,
+     "under_most_mark": 0.7816063460585028,
+     "no_half_mark": 8.263097008758883e-05,
+     "no_most_mark": 0.010163609320773426,
+     "off_by_half_mark": 0.4770680109081894,
+     "off_by_most_mark": 0.783704816762668
+    },
+    "queue_rule": {
+     "brier": 0.08703246984931585,
+     "middle_miss_minutes": 4.131419307653415,
+     "mean_miss_minutes": 6.54522305697216,
+     "under_half_mark": 0.4963642373161461,
+     "under_most_mark": 0.8263097008758883,
+     "no_half_mark": 0.00024789291026276647,
+     "no_most_mark": 0.014873574615765989,
+     "off_by_half_mark": 0.496322010083478,
+     "off_by_most_mark": 0.8284683777889615
+    }
+   },
+   "airport PHL": {
+    "cases": 1543,
+    "back_share": 0.07193778353856124,
+    "model": {
+     "brier": 0.11526733659356406,
+     "middle_miss_minutes": 4.018320809103259,
+     "mean_miss_minutes": 7.063184269813897,
+     "under_half_mark": 0.4880103694102398,
+     "under_most_mark": 0.7815942968243681,
+     "no_half_mark": 0.0012961762799740765,
+     "no_most_mark": 0.057679844458846406,
+     "off_by_half_mark": 0.48864373783257625,
+     "off_by_most_mark": 0.7881705639614855
+    },
+    "queue_rule": {
+     "brier": 0.12330407218996071,
+     "middle_miss_minutes": 3.975218065877856,
+     "mean_miss_minutes": 7.363831975592422,
+     "under_half_mark": 0.4951393389500972,
+     "under_most_mark": 0.7926117952041478,
+     "no_half_mark": 0.0006480881399870382,
+     "no_most_mark": 0.013609850939727802,
+     "off_by_half_mark": 0.49546044098573283,
+     "off_by_most_mark": 0.7996057818659659
+    }
+   },
+   "airport PHX": {
+    "cases": 2413,
+    "back_share": 0.030252797347699957,
+    "model": {
+     "brier": 0.09546736725631896,
+     "middle_miss_minutes": 4.187669114454229,
+     "mean_miss_minutes": 7.521668015494919,
+     "under_half_mark": 0.4177372565271446,
+     "under_most_mark": 0.7501036054703688,
+     "no_half_mark": 0.0012432656444260257,
+     "no_most_mark": 0.026937422295897222,
+     "off_by_half_mark": 0.4174273858921162,
+     "off_by_most_mark": 0.7487223168654173
+    },
+    "queue_rule": {
+     "brier": 0.10450650348479569,
+     "middle_miss_minutes": 4.610729227104861,
+     "mean_miss_minutes": 7.682250015700847,
+     "under_half_mark": 0.5006216328222131,
+     "under_most_mark": 0.8479071694985495,
+     "no_half_mark": 0.0004144218814753419,
+     "no_most_mark": 0.01947782842934107,
+     "off_by_half_mark": 0.5008291873963516,
+     "off_by_most_mark": 0.849112426035503
+    }
+   },
+   "airport SAN": {
+    "cases": 2542,
+    "back_share": 0.04956726986624705,
+    "model": {
+     "brier": 0.09028033909102726,
+     "middle_miss_minutes": 3.422464876184228,
+     "mean_miss_minutes": 6.191785945278503,
+     "under_half_mark": 0.47993705743509046,
+     "under_most_mark": 0.7938630999213218,
+     "no_half_mark": 0.003147128245476003,
+     "no_most_mark": 0.024390243902439025,
+     "off_by_half_mark": 0.48145224940805054,
+     "off_by_most_mark": 0.805241935483871
+    },
+    "queue_rule": {
+     "brier": 0.10149871519913851,
+     "middle_miss_minutes": 4.024781934122144,
+     "mean_miss_minutes": 6.9001591476680195,
+     "under_half_mark": 0.5444531864673485,
+     "under_most_mark": 0.8473642800944139,
+     "no_half_mark": 0.0023603461841070024,
+     "no_most_mark": 0.01848937844217152,
+     "off_by_half_mark": 0.5457413249211357,
+     "off_by_most_mark": 0.8557114228456913
+    }
+   },
+   "airport SEA": {
+    "cases": 3009,
+    "back_share": 0.023928215353938187,
+    "model": {
+     "brier": 0.06720112602420306,
+     "middle_miss_minutes": 3.0230496619718963,
+     "mean_miss_minutes": 5.318525971227806,
+     "under_half_mark": 0.4772349617813227,
+     "under_most_mark": 0.7883017613825191,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.015952143569292122,
+     "off_by_half_mark": 0.4772349617813227,
+     "off_by_most_mark": 0.789598108747045
+    },
+    "queue_rule": {
+     "brier": 0.07342293490609313,
+     "middle_miss_minutes": 3.8173640407886538,
+     "mean_miss_minutes": 5.590235457861607,
+     "under_half_mark": 0.5523429710867398,
+     "under_most_mark": 0.8786972416085078,
+     "no_half_mark": 0.00033233632436025255,
+     "no_most_mark": 0.004985044865403789,
+     "off_by_half_mark": 0.5521941489361702,
+     "off_by_most_mark": 0.8794255177020708
+    }
+   },
+   "airport SFO": {
+    "cases": 3231,
+    "back_share": 0.03775920767564222,
+    "model": {
+     "brier": 0.08862544497761496,
+     "middle_miss_minutes": 3.485010637736111,
+     "mean_miss_minutes": 6.393173459542183,
+     "under_half_mark": 0.432992881460848,
+     "under_most_mark": 0.751470133085732,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.031259671928195606,
+     "off_by_half_mark": 0.432992881460848,
+     "off_by_most_mark": 0.7511182108626198
+    },
+    "queue_rule": {
+     "brier": 0.09146330317016746,
+     "middle_miss_minutes": 3.8173640407886538,
+     "mean_miss_minutes": 6.491993524958886,
+     "under_half_mark": 0.4763231197771588,
+     "under_most_mark": 0.8232745280099041,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.010832559579077685,
+     "off_by_half_mark": 0.4763231197771588,
+     "off_by_most_mark": 0.8235294117647058
+    }
+   },
+   "airport SLC": {
+    "cases": 797,
+    "back_share": 0.02258469259723965,
+    "model": {
+     "brier": 0.08948951973333988,
+     "middle_miss_minutes": 3.4758697978791275,
+     "mean_miss_minutes": 6.892032746949505,
+     "under_half_mark": 0.4742785445420326,
+     "under_most_mark": 0.7816813048933501,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.012547051442910916,
+     "off_by_half_mark": 0.4742785445420326,
+     "off_by_most_mark": 0.783989834815756
+    },
+    "queue_rule": {
+     "brier": 0.10028691391220021,
+     "middle_miss_minutes": 3.8173640407886538,
+     "mean_miss_minutes": 7.84172307872967,
+     "under_half_mark": 0.47176913425345046,
+     "under_most_mark": 0.8168130489335006,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.011292346298619825,
+     "off_by_half_mark": 0.47176913425345046,
+     "off_by_most_mark": 0.8147208121827412
+    }
+   },
+   "airport TPA": {
+    "cases": 472,
+    "back_share": 0.046610169491525424,
+    "model": {
+     "brier": 0.11604369921641783,
+     "middle_miss_minutes": 4.5971121886358155,
+     "mean_miss_minutes": 7.70224966727241,
+     "under_half_mark": 0.548728813559322,
+     "under_most_mark": 0.836864406779661,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.05296610169491525,
+     "off_by_half_mark": 0.548728813559322,
+     "off_by_most_mark": 0.8411633109619687
+    },
+    "queue_rule": {
+     "brier": 0.11835511471287397,
+     "middle_miss_minutes": 4.181324483381943,
+     "mean_miss_minutes": 8.02917576033407,
+     "under_half_mark": 0.4703389830508475,
+     "under_most_mark": 0.7966101694915254,
+     "no_half_mark": 0.0,
+     "no_most_mark": 0.014830508474576272,
+     "off_by_half_mark": 0.4703389830508475,
+     "off_by_most_mark": 0.7978494623655914
+    }
+   },
+   "worst 10% of dates": {
+    "cases": 10090,
+    "back_share": 0.06352824578790882,
+    "model": {
+     "brier": 0.12850900342273303,
+     "middle_miss_minutes": 5.206895789083468,
+     "mean_miss_minutes": 9.594283917737027,
+     "under_half_mark": 0.454013875123885,
+     "under_most_mark": 0.7592666005946481,
+     "no_half_mark": 0.003964321110009911,
+     "no_most_mark": 0.07016848364717543,
+     "off_by_half_mark": 0.45482587064676616,
+     "off_by_most_mark": 0.7666808782775527
+    },
+    "queue_rule": {
+     "brier": 0.13773894004963355,
+     "middle_miss_minutes": 5.454386234690066,
+     "mean_miss_minutes": 10.013787824181126,
+     "under_half_mark": 0.46005946481665017,
+     "under_most_mark": 0.7705649157581764,
+     "no_half_mark": 0.002973240832507433,
+     "no_most_mark": 0.0599603567888999,
+     "off_by_half_mark": 0.46093439363817096,
+     "off_by_most_mark": 0.7764891934633632
+    }
+   },
+   "other dates": {
+    "cases": 51015,
+    "back_share": 0.04022346368715084,
+    "model": {
+     "brier": 0.09051906558573956,
+     "middle_miss_minutes": 3.647219925226217,
+     "mean_miss_minutes": 6.381743577405943,
+     "under_half_mark": 0.47417426247182204,
+     "under_most_mark": 0.7904537881015388,
+     "no_half_mark": 0.00027442908948348526,
+     "no_most_mark": 0.031010487111633834,
+     "off_by_half_mark": 0.4741671731926825,
+     "off_by_most_mark": 0.7924868003155786
+    },
+    "queue_rule": {
+     "brier": 0.09717999391904984,
+     "middle_miss_minutes": 3.8173640407886538,
+     "mean_miss_minutes": 6.6750076673176615,
+     "under_half_mark": 0.4988728805253357,
+     "under_most_mark": 0.8298147603645987,
+     "no_half_mark": 9.801038910124473e-05,
+     "no_most_mark": 0.011976869548172106,
+     "off_by_half_mark": 0.4988825720446971,
+     "off_by_most_mark": 0.8309261169748433
+    }
+   }
+  },
+  "calibration": {
+   "15": [
+    [
+     0.0676,
+     0.0503,
+     656
+    ],
+    [
+     0.1503,
+     0.1374,
+     1194
+    ],
+    [
+     0.2523,
+     0.2183,
+     1388
+    ],
+    [
+     0.3531,
+     0.3527,
+     1829
+    ],
+    [
+     0.4526,
+     0.4618,
+     2659
+    ],
+    [
+     0.5537,
+     0.5449,
+     3887
+    ],
+    [
+     0.6558,
+     0.6606,
+     6443
+    ],
+    [
+     0.755,
+     0.741,
+     11940
+    ],
+    [
+     0.8537,
+     0.8387,
+     20340
+    ],
+    [
+     0.9259,
+     0.9137,
+     10769
+    ]
+   ],
+   "30": [
+    [
+     0.079,
+     0.0,
+     13
+    ],
+    [
+     0.1556,
+     0.1328,
+     128
+    ],
+    [
+     0.2568,
+     0.2454,
+     269
+    ],
+    [
+     0.3537,
+     0.3281,
+     506
+    ],
+    [
+     0.4535,
+     0.4253,
+     797
+    ],
+    [
+     0.5551,
+     0.5434,
+     1349
+    ],
+    [
+     0.6551,
+     0.6799,
+     2346
+    ],
+    [
+     0.7575,
+     0.7743,
+     4515
+    ],
+    [
+     0.8581,
+     0.8588,
+     11154
+    ],
+    [
+     0.9567,
+     0.9522,
+     40028
+    ]
+   ],
+   "60": [
+    [
+     0.1626,
+     0.0,
+     2
+    ],
+    [
+     0.2673,
+     0.0,
+     3
+    ],
+    [
+     0.3576,
+     0.2174,
+     23
+    ],
+    [
+     0.462,
+     0.5094,
+     106
+    ],
+    [
+     0.5592,
+     0.5838,
+     358
+    ],
+    [
+     0.6565,
+     0.6678,
+     879
+    ],
+    [
+     0.758,
+     0.7688,
+     2266
+    ],
+    [
+     0.8599,
+     0.8739,
+     6613
+    ],
+    [
+     0.9711,
+     0.9708,
+     50855
+    ]
+   ]
+  },
+  "code": "76ca9c6"
  }
 }

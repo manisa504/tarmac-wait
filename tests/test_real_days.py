@@ -38,4 +38,6 @@ def test_the_readme_matches_the_report():
     two = r["groups"]["mark 120"]
     numbers = [f"{x['brier']:.4f} | {x['middle_miss_minutes']:.1f}" for x in (m, q, a)] + [f"{-r['change_against_queue_rule'] * 100:.1f}% lower", f"{-r['change_interval'][1] * 100:.1f}% to {-r['change_interval'][0] * 100:.1f}%",
               f"misses by {two['model']['middle_miss_minutes']:.1f} minutes and the queue rule by {two['queue_rule']['middle_miss_minutes']:.1f}", f"two hours, {two['back_share'] * 100:.0f}% went back"]
+    october = json.loads(Path("reports/results.json").read_text())["october"]
+    numbers += [f"{-october['change_against_queue_rule'] * 100:.1f}% lower", f"Only {october['groups']['mark 120']['cases']} flights"]
     assert [n for n in numbers if n not in text] == []

@@ -17,6 +17,7 @@ The test covers July 2025 to September 2026. The model had not seen this period,
 2. In minutes the two methods are about equal for waits under an hour. For flights that have waited two hours, the model misses by 13.8 minutes and the queue rule by 19.2.
 3. Of the flights still waiting at two hours, 45% went back to the gate. The project keeps these flights in the line and in the test.
 4. At 165 minutes the model is 1.7% worse than the queue rule.
+5. October 2026 was kept apart and opened once, after everything else was fixed. The model's error there was 6.8% lower than the queue rule's. Only 116 flights waited two hours that month, and for them the two methods missed by about the same number of minutes.
 
 ## Run it
 You need Python 3.11. The 64 monthly files are about 1.8 GB. Save them in `data/raw` as `202107.zip` and so on from https://transtats.bts.gov/PREZIP/.
