@@ -40,7 +40,7 @@ The events are past events from the public record. The test does not show that a
 | Longest time to store | 2.8 s | 5.1 s | 1.7 s |
 
 1. Checks 1 to 4 passed.
-2. The sender repeated 242 messages, and the service log shows 242 recognised repeats.
+2. The sender repeated 242 messages, and the service log shows 242 recognized repeats.
 3. The replacement began about 18 minutes into the third replay. The new instance read 2,601 stored messages and had the line ready 11 seconds after it started. Cloud Run kept the old instance until the new one was ready. The test therefore covers a planned replacement. It does not cover a sudden crash.
 4. Check 5 passed. After the deletion, the listings showed no service, topic, subscription, image repository, database or service account from this test. The Firestore API stays switched on. Google added two permission entries for its own Firebase and Firestore service accounts when the API was switched on, and those entries remain.
 5. Each replay also stored 14 estimates that the comparison leaves out. They belong to flights from before the operating day or flights without a known end.

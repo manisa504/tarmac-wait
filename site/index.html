@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Tarmac Wait</title>
+<meta name="description" content="A research demo that estimates how much longer a flight will wait for takeoff after it has left the gate.">
+<meta property="og:title" content="Tarmac Wait">
+<meta property="og:description" content="A flight left the gate 45 minutes ago and has not taken off. How much longer will it wait?">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1626">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the story</a>
+<header class="night" id="hero">
+  <nav aria-label="Sections">
+    <a class="brand" href="#hero">Tarmac Wait</a>
+    <span class="links"><a href="#denver">Story</a><a href="#result">Results</a><a href="#live">Test</a><a href="#system">System</a><a href="#limits">Limits</a></span>
+  </nav>
+  <canvas id="line" role="img" aria-label="Each dot is one flight in Denver on March 6, 2026. Dots move right while the flights wait. At 12:01 pm, 94 flights are between the gate and the runway."></canvas>
+  <div class="hero-text">
+    <h1>At 12:01 pm, 94 flights had left the gate in Denver and were not in the air yet.</h1>
+    <p>Each dot is one real flight on March 6, 2026. Once a flight has waited 30 minutes, this project estimates how much longer it will wait. It uses only what was known at that minute.</p>
+    <p class="actions"><a class="button" href="#denver">Follow two of the flights</a><button class="button quiet" id="again" type="button">Play the morning again</button></p>
+  </div>
+  <p class="key"><span class="fresh"></span>under 30 minutes <span class="late"></span>30 minutes or more <span class="long"></span>2 hours or more, or back to the gate. This is a replay of public records and a research demo.</p>
+</header>
+
+<main id="main">
+<section id="denver">
+  <div class="wrap">
+    <h2>Two flights left one minute apart. One took off, and one came back.</h2>
+    <p class="intro">Someone in the airline's operations center has to tell the crew and the passengers what to expect. Both of these flights waited longer than the model's first estimates.</p>
+  </div>
+  <div class="wrap scrolly">
+    <div class="stage"><canvas id="two" role="img" aria-label="Chart from 11 am to 3 pm. United 2154 to Burbank leaves the gate at 11:30 and takes off at 1:40 pm. United 1013 to Los Angeles leaves at 11:31 and is back at the gate at 2:26 pm. The line grows to 94 flights at 12:01 pm."></canvas></div>
+    <div class="steps">
+      <div class="step on" data-step="0"><h3>Both flights leave the gate at about 11:30.</h3><p>United 2154 is going to Burbank and United 1013 to Los Angeles. The airport reports snow. I chose this pair because the flights left one minute apart for the same region.</p></div>
+      <div class="step" data-step="1"><h3>At noon, the model makes its first estimates.</h3><p>Of flights in the situation of United 1013, it expects half to take off by 1:10 pm and 8 of 10 by 1:33 pm. The yellow bar runs between these two times.</p></div>
+      <div class="step" data-step="2"><h3>United 2154 takes off at 1:40 pm.</h3><p>It waited 130 minutes. The takeoff came 15 minutes after the end of its yellow bar, so this first estimate was too short.</p></div>
+      <div class="step" data-step="3"><h3>United 1013 goes back to the gate at 2:26 pm.</h3><p>It had waited 175 minutes. Ten minutes earlier, the model gave it a 35% chance of takeoff within half an hour. The flight left the gate again at 4:27 pm and took off at 5:56 pm.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Public records are enough to rebuild the line minute by minute.</h2>
+    <ol class="flow">
+      <li><h3>Find each wait</h3><p>US airlines report when a flight leaves the gate and when it takes off. They also report returns to the gate.</p></li>
+      <li><h3>Rebuild the line</h3><p>Code works out which flights were waiting at each minute at 30 large airports.</p></li>
+      <li><h3>Describe it</h3><p>At 30 minutes, and then every 15 minutes, it collects 39 facts. Examples are the flights ahead, the recent takeoffs and the weather.</p></li>
+      <li><h3>Estimate</h3><p>A tree model gives the chance of takeoff within nine time spans, from 5 minutes to 2 hours.</p></li>
+      <li><h3>Check for hindsight</h3><p>A second program replays the day event by event. It never sees a later event, and it must find the same facts.</p></li>
+    </ol>
+    <figure class="shots"><img src="media/app.webp" width="1200" height="800" alt="The app shows Denver on March 6, 2026, with the clock, the line and the estimates for each waiting flight." loading="lazy"><img class="phone" src="media/phone.webp" width="390" height="800" alt="The app on a phone shows the estimates and what happened to each flight." loading="lazy"></figure>
+  </div>
+</section>
+
+<section id="result">
+  <div class="wrap">
+    <h2>After two hours of waiting, the model misses by about 5 minutes less than a simple rule.</h2>
+    <p class="intro">Each dot is one of 100 flights that are still waiting. A red dot went back to the gate. Choose how long the flights have waited already.</p>
+    <div id="marks" role="group" aria-label="Minutes already waited"><button type="button" data-mark="30" aria-pressed="false">30 minutes</button><button type="button" data-mark="60" aria-pressed="false">1 hour</button><button type="button" data-mark="90" aria-pressed="false">90 minutes</button><button type="button" data-mark="120" aria-pressed="true">2 hours</button></div>
+    <canvas id="dots" role="img" aria-label="Of 100 flights that had waited 2 hours, about 45 went back to the gate."></canvas>
+    <p id="dots-text" aria-live="polite"></p>
+    <div class="table" tabindex="0" role="region" aria-label="Results of the test"><table>
+      <thead><tr><th scope="col">Method</th><th scope="col">Error score, lower is better</th><th scope="col">Middle miss, all waits</th><th scope="col">Middle miss after 2 hours</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">This project</th><td>0.1224</td><td>5.0 minutes</td><td>13.8 minutes</td></tr>
+        <tr><th scope="row">Queue rule: flights ahead divided by recent takeoffs</th><td>0.1324</td><td>5.2 minutes</td><td>19.2 minutes</td></tr>
+        <tr><th scope="row">The airport's past record</th><td>0.1535</td><td>6.2 minutes</td><td>not reported</td></tr>
+      </tbody></table></div>
+    <div class="pair">
+      <div><h3>How the test worked</h3><p>The model learned from July 2021 to June 2025. The test used 697,908 waits from July 2025 to September 2026. The pass rule asked for an error at least 5% below the queue rule, and it was written down first. The model's error was 7.5% lower.</p></div>
+      <div><h3>Where it does not help</h3><p>For waits under an hour, a simple queue rule is about as good in minutes. After 165 minutes, the model's error score is slightly worse than that of the queue rule.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="live">
+  <div class="wrap">
+    <h2>I sent the Denver day through Google Cloud three times.</h2>
+    <p class="intro">The question was whether the estimates stay the same when messages travel over a network, arrive twice or meet a service that has just been replaced.</p>
+    <div class="table" tabindex="0" role="region" aria-label="Checks on Google Cloud"><table>
+      <thead><tr><th scope="col">Replay</th><th scope="col">What happened</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The normal day</th><td>All 2,074 estimates equal the ones from the developer's computer.</td></tr>
+        <tr><th scope="row">242 messages sent twice</th><td>The service recognized every repeat, and all estimates matched.</td></tr>
+        <tr><th scope="row">The service replaced in the middle of the day</th><td>The new one read 2,601 stored messages and had the line ready in 11 seconds. All estimates matched.</td></tr>
+        <tr><th scope="row">Speed</th><td>Half of the estimates were stored within about 0.2 seconds. The slowest took 5.1 seconds.</td></tr>
+        <tr><th scope="row">After the test</th><td>All cloud parts were deleted, and a listing showed that none was left.</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section id="system">
+  <div class="wrap">
+    <h2>The system behind the estimates</h2>
+    <p class="intro">These diagrams show the system as it ran on Google Cloud on December 29, 2026. The cloud parts no longer exist. The web page holds only saved days. Press a diagram to enlarge it.</p>
+    <div role="tablist" aria-label="Diagrams"><button type="button" role="tab" id="t-system" aria-controls="p-system" aria-selected="true">System</button><button type="button" role="tab" id="t-decisions" aria-controls="p-decisions" aria-selected="false" tabindex="-1">Decisions</button><button type="button" role="tab" id="t-sequence" aria-controls="p-sequence" aria-selected="false" tabindex="-1">Sequence</button><button type="button" role="tab" id="t-states" aria-controls="p-states" aria-selected="false" tabindex="-1">Flights</button><button type="button" role="tab" id="t-data" aria-controls="p-data" aria-selected="false" tabindex="-1">Data</button><button type="button" role="tab" id="t-failure" aria-controls="p-failure" aria-selected="false" tabindex="-1">Failure</button><button type="button" role="tab" id="t-access" aria-controls="p-access" aria-selected="false" tabindex="-1">Access</button><button type="button" role="tab" id="t-delivery" aria-controls="p-delivery" aria-selected="false" tabindex="-1">Delivery</button></div>
+    <div role="tabpanel" id="p-system" aria-labelledby="t-system"><button class="enlarge" type="button" aria-label="Enlarge the diagram: System"><img src="diagrams/system.webp" width="2926" height="1576" alt="The sender, the messages, the service and the database on Google Cloud." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-decisions" aria-labelledby="t-decisions" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Decisions"><img src="diagrams/decisions.webp" width="2726" height="1016" alt="Code, the model and the person who follows departures each decide different things." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-sequence" aria-labelledby="t-sequence" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Sequence"><img src="diagrams/sequence.webp" width="2722" height="1590" alt="The order of the messages during one minute of the day." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-states" aria-labelledby="t-states" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Flights"><img src="diagrams/states.webp" width="2722" height="952" alt="What can happen to one waiting flight." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-data" aria-labelledby="t-data" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Data"><img src="diagrams/data.webp" width="2726" height="1104" alt="The path from the raw files to the web page." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-failure" aria-labelledby="t-failure" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Failure"><img src="diagrams/failure.webp" width="2722" height="1328" alt="Four problems, how each one is noticed and what happened." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-access" aria-labelledby="t-access" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Access"><img src="diagrams/access.webp" width="2722" height="934" alt="A table of who could use each part during the test." loading="lazy"></button></div>
+    <div role="tabpanel" id="p-delivery" aria-labelledby="t-delivery" hidden><button class="enlarge" type="button" aria-label="Enlarge the diagram: Delivery"><img src="diagrams/delivery.webp" width="2725" height="776" alt="The steps from the plan to the deleted cloud parts." loading="lazy"></button></div>
+    <h3 class="apart">Choices and what they cost</h3>
+    <dl class="choices">
+      <div><dt>Every message is stored before it changes the line.</dt><dd>A new service can rebuild the line at any time. Each message costs one database write, and the rebuild took 11 seconds at the middle of the day.</dd></div>
+      <div><dt>One message is handled at a time.</dt><dd>The order is always right. The test covered one airport, and it does not show how many airports one service can follow.</dd></div>
+      <div><dt>Flights that return to the gate stay in the test.</dt><dd>The scores include the hardest cases. A test without these flights would look better than the truth.</dd></div>
+      <div><dt>The web page replays 60 saved days.</dt><dd>It needs no server. A visitor cannot open other days or a flight of today.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="failures">
+  <div class="wrap">
+    <h2>What did not work</h2>
+    <ul class="plain">
+      <li><strong>The first cloud replay stopped after about 5 minutes.</strong> The sender's Google sign-in had expired. The sender now signs in again and repeats the message. All three replays then ran from the start.</li>
+      <li><strong>One number in the first report was counted wrongly.</strong> The share of flights that took off by the 8 of 10 time included flights without such a time. The report now shows both counts.</li>
+      <li><strong>Empty results broke the web page.</strong> In October 2026, no flight that had waited 165 minutes took off, so one average had no value. The report now writes it as empty, and a test checks this.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <h2>What this project cannot tell you</h2>
+    <ul class="plain">
+      <li>It gives no advice to turn back. No test shows that turning back gets people there sooner.</li>
+      <li>The records hold no cargo flights, private flights, foreign airlines or small airlines, so the real line is longer.</li>
+      <li>It does not see runway changes, deicing or air traffic control programs, and it does not know why a flight waits.</li>
+      <li>The public records arrive weeks later. A live version would need the same events as they happen, and an airline feed may be late or incomplete.</li>
+      <li>The cloud test replaced the service in a planned way. A sudden crash was not tested.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="night">
+  <div class="wrap">
+    <p class="small">Built by Manisha Shah. Flight data: US Bureau of Transportation Statistics, Reporting Carrier On-Time Performance. Weather: Iowa Environmental Mesonet. Font: Schibsted Grotesk, SIL Open Font License. Google Cloud icons belong to Google. No airline, airport or agency endorses this project.</p>
+  </div>
+</footer>
+<dialog id="large" aria-label="Enlarged diagram"><button id="close" type="button">Close</button><img src="diagrams/system.webp" alt=""></dialog>
+</body>
+</html>

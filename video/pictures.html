@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>README pictures</title><link rel="stylesheet" href="../site/style.css"><canvas id="c"></canvas>
+<script type="module">
+import data from "../site/data.js";
+import { line, two, dots, DAY, FONT, ease } from "../site/draw.js";
+const c = document.querySelector("#c"), x = c.getContext("2d");
+const text = (s, px, py, size, color, weight = 700) => { x.font = `${weight} ${size}px ${FONT}`; x.fillStyle = color; x.textBaseline = "middle"; x.fillText(s, px, py); };
+const names = { 30: "30 minutes", 60: "1 hour", 90: "90 minutes", 120: "2 hours" }, order = ["30", "60", "90", "120"];
+window.scene = (name, p) => {
+  const [W, H, page] = { hero: [1200, 620, "#0b1626"], two: [1200, 660, "#ffffff"], dots: [1200, 520, "#ffffff"] }[name];
+  c.width = W; c.height = H; x.fillStyle = page; x.fillRect(0, 0, W, H);
+  if (name === "hero") line(x, data, W - 60, H - 30, 240 + (data.peak - 240) * (1 - (1 - p) ** 1.6), { left: 30, top: 15 });
+  if (name === "two") { const now = 500 + 220 * p; two(x, data, W - 80, H - 40, { now, guess: ease((now - 541) / 8), size: 21, left: 40, top: 20 }); }
+  if (name === "dots") {
+    const k = Math.min(3, Math.floor(p * 4)), q = ease((p * 4 - k) * 2.5), before = k ? Math.round(data.marks[order[k - 1]].back * 100) : 0, n = Math.round(data.marks[order[k]].back * 100);
+    text(`Of 100 flights that had waited ${names[order[k]]}, about ${n} went back to the gate.`, 40, 46, 31, DAY.ink);
+    dots(x, W - 80, H - 170, before + (n - before) * q, { left: 40, top: 100 });
+    text("Red dots went back. The other flights took off. Test period: July 2025 to September 2026.", 40, H - 40, 22, DAY.soft, 500);
+  }
+  return c.toDataURL("image/png").split(",")[1];
+};
+document.fonts.load(`500 14px ${FONT}`).then(() => { window.ready = true; });
+</script>

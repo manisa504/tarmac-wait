@@ -33,7 +33,7 @@
    },
    "within_5_seconds": 0.9995210727969349,
    "repeats_sent": 242,
-   "repeats_recognised": 242
+   "repeats_recognized": 242
   },
   "restart": {
    "messages": 4831,

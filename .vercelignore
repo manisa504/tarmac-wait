@@ -1,0 +1,11 @@
+/data
+/drafts
+/video
+/site
+/docs
+/live
+/architecture
+/reports
+node_modules
+.venv
+test-results
