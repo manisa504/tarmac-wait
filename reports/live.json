@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-29",
+ "day": "DEN 2026-03-06",
+ "speed": 60,
+ "replays": {
+  "clean": {
+   "messages": 4831,
+   "expected_messages": 4831,
+   "expected": 2074,
+   "missing": 0,
+   "extra": 14,
+   "largest_difference": 2.220446049250313e-16,
+   "written_twice": 0,
+   "seconds": {
+    "middle": 0.22388994693756104,
+    "95%": 0.3787240982055664,
+    "longest": 2.7712388038635254
+   },
+   "within_5_seconds": 1.0
+  },
+  "repeats": {
+   "messages": 4831,
+   "expected_messages": 4831,
+   "expected": 2074,
+   "missing": 0,
+   "extra": 14,
+   "largest_difference": 2.220446049250313e-16,
+   "written_twice": 0,
+   "seconds": {
+    "middle": 0.24099195003509521,
+    "95%": 0.49344745874404905,
+    "longest": 5.061301946640015
+   },
+   "within_5_seconds": 0.9995210727969349,
+   "repeats_sent": 242,
+   "repeats_recognised": 242
+  },
+  "restart": {
+   "messages": 4831,
+   "expected_messages": 4831,
+   "expected": 2074,
+   "missing": 0,
+   "extra": 14,
+   "largest_difference": 2.220446049250313e-16,
+   "written_twice": 0,
+   "seconds": {
+    "middle": 0.2333735227584839,
+    "95%": 0.37361907958984375,
+    "longest": 1.6896271705627441
+   },
+   "within_5_seconds": 1.0,
+   "replacement_started": "2026-12-29T14:32:47Z",
+   "new_instance_started": "2026-12-29T14:33:07Z",
+   "line_rebuilt": "2026-12-29T14:33:18Z",
+   "messages_read_to_rebuild": 2601
+  }
+ },
+ "failed_attempt": "The first clean replay stopped after about 5 minutes. The sender's Google sign-in had expired and Pub/Sub answered 401.",
+ "usage": {
+  "firestore_writes": 15230,
+  "firestore_reads": 13023,
+  "cloud_run_billable_seconds": 1238
+ },
+ "settings": {
+  "cpu": 1,
+  "memory": "1Gi",
+  "max_instances": 1,
+  "concurrency": 1,
+  "ack_deadline_seconds": 60,
+  "ordered": true
+ }
+}

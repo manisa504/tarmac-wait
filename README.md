@@ -19,6 +19,15 @@ The test covers July 2025 to September 2026. The model had not seen this period,
 4. At 165 minutes the model is 1.7% worse than the queue rule.
 5. October 2026 was kept apart and opened once, after everything else was fixed. The model's error there was 6.8% lower than the queue rule's. Only 116 flights waited two hours that month, and for them the two methods missed by about the same number of minutes.
 
+## Test in Google Cloud
+On December 29, 2026 the project replayed one Denver day through Google Cloud at 60 times real speed. Pub/Sub delivered 4,831 numbered messages to a private Cloud Run service, and Firestore stored each message and estimate.
+
+1. All 2,074 estimates matched the results from the local version in three replays. In the second replay 5% of the messages were sent twice. In the third the service was replaced in the middle of the day.
+2. At least 99.9% of the estimates in each replay were stored within 5 seconds. The middle time was about 0.2 seconds.
+3. The first attempt failed after about 5 minutes because the sender's sign-in expired. The sender now renews it.
+
+The cloud parts were deleted after the test. [specs/live-test.md](specs/live-test.md) has the plan, the checks and the full results.
+
 ## Run it
 You need Python 3.11. The 64 monthly files are about 1.8 GB. Save them in `data/raw` as `202107.zip` and so on from https://transtats.bts.gov/PREZIP/.
 
