@@ -41,7 +41,7 @@ def summary(q, chance, p):
     half, most = minutes_until(p, 0.5), minutes_until(p, 0.8)
     top = max(HORIZONS)
     miss = np.abs(np.nan_to_num(half, nan=top) - q.left.to_numpy())[flew]
-    return {"brier": float(brier_rows(q, chance).mean()), "middle_miss_minutes": float(np.median(miss)), "mean_miss_minutes": float(miss.mean()),
+    return {"brier": float(brier_rows(q, chance).mean()), "middle_miss_minutes": float(np.median(miss)) if len(miss) else None, "mean_miss_minutes": float(miss.mean()) if len(miss) else None,
             "under_half_mark": float((took_off(q, 1e9) & (q.left.to_numpy() <= np.nan_to_num(half, nan=1e9))).mean()),
             "under_most_mark": float((took_off(q, 1e9) & (q.left.to_numpy() <= np.nan_to_num(most, nan=1e9))).mean()),
             "no_half_mark": float(np.isnan(half).mean()), "no_most_mark": float(np.isnan(most).mean()),
@@ -106,7 +106,7 @@ def main(name):
             for k, v in old["methods"][n].items():
                 if results[name]["methods"][n][k] != v:
                     raise SystemExit(f"{n} {k} changed after the test. Nothing was written.")
-    out.write_text(json.dumps(results, indent=1) + "\n")
+    out.write_text(json.dumps(results, indent=1, allow_nan=False) + "\n")
     r = results[name]
     print(json.dumps({k: r[k] for k in ("cases", "methods", "change_against_queue_rule", "change_interval", "passed")}, indent=1))
 

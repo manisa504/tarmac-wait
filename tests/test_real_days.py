@@ -27,6 +27,15 @@ def test_a_real_day(airport, date):
         np.testing.assert_allclose(m[f].astype(float), m[f + "_batch"].astype(float), rtol=1e-4, atol=1e-3, err_msg=f)
 
 
+def test_a_browser_can_read_every_file():
+    def refuse(x):
+        raise ValueError(x)
+    files = [Path("reports/results.json"), *Path("web/data").glob("*.json")]
+    assert len(files) == 62
+    for f in files:
+        json.loads(f.read_text(), parse_constant=refuse)
+
+
 def test_the_page_uses_the_reported_results():
     page, report = json.loads(Path("web/data/index.json").read_text())["results"], json.loads(Path("reports/results.json").read_text())
     assert page["test"] == report["test"] and len(page) == len([k for k in report if k != "training"])

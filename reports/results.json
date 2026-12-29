@@ -1606,8 +1606,8 @@
     "back_share": 1.0,
     "model": {
      "brier": 0.09127294596662042,
-     "middle_miss_minutes": NaN,
-     "mean_miss_minutes": NaN,
+     "middle_miss_minutes": null,
+     "mean_miss_minutes": null,
      "under_half_mark": 0.0,
      "under_most_mark": 0.0,
      "no_half_mark": 1.0,
@@ -1617,8 +1617,8 @@
     },
     "queue_rule": {
      "brier": 0.036551382123333274,
-     "middle_miss_minutes": NaN,
-     "mean_miss_minutes": NaN,
+     "middle_miss_minutes": null,
+     "mean_miss_minutes": null,
      "under_half_mark": 0.0,
      "under_most_mark": 0.0,
      "no_half_mark": 1.0,

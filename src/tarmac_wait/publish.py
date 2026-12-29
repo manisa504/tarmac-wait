@@ -84,7 +84,7 @@ def main(folder="data/work", out="web/data"):
             index.append(write(name, model, x, y, z, w[w.airport == name], pace[name], date, kind, out))
             print(index[-1], flush=True)
     results = json.loads(Path("reports/results.json").read_text())
-    (out / "index.json").write_text(json.dumps({"days": index, "airlines": AIRLINES, "results": {k: results[k] for k in results if k != "training"}}, separators=(",", ":")))
+    (out / "index.json").write_text(json.dumps({"days": index, "airlines": AIRLINES, "results": {k: results[k] for k in results if k != "training"}}, separators=(",", ":"), allow_nan=False))
 
 
 if __name__ == "__main__":
